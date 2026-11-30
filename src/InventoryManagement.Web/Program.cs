@@ -27,11 +27,13 @@ var connectionString = builder.Configuration.GetConnectionString("InventoryManag
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<ILocationService, LocationService>();
+builder.Services.AddScoped<IPartnerService, PartnerService>();
 
 //Inicialização das interfaces com a connectionString
 builder.Services.AddScoped<IUserRepository, UserRepository>(u => new UserRepository(connectionString!));
 builder.Services.AddScoped<IProductRepository, ProductRepository>(p => new ProductRepository(connectionString!));
 builder.Services.AddScoped<ILocationRepository, LocationRepository>(l => new LocationRepository(connectionString!));
+builder.Services.AddScoped<IPartnerRepository, PartnerRepository>(p => new PartnerRepository(connectionString!));
 
 var app = builder.Build();
 

@@ -12,6 +12,5 @@
         Locais,
         Parceiros,
         Transferências
-
     }
 }

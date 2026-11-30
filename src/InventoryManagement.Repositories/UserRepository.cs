@@ -50,7 +50,6 @@ namespace InventoryManagement.Repositories
                     }
                 }
             }
-
             return user;
         }
 

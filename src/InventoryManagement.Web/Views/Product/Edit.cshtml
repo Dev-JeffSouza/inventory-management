@@ -64,29 +64,29 @@
 
         <div class="form-group">
             <label for="stock">Estoque</label>
-            <input type="number" id="stock" required asp-for="Quantity" />
+            <input type="number" id="stock" asp-for="Quantity" readonly />
         </div>
 
         <div class="form-group">
             <label for="slc-stock-location">Local de Estoque</label>
-            <select id="slc-stock-location" class="form-select" required asp-items="ViewBag.Location" asp-for="CodLocal">
+            <select id="slc-stock-location" class="form-select" asp-items="ViewBag.Location" asp-for="CodLocal" disabled>
                 <option value="" disabled selected hidden="">Selecione</option>
             </select>
         </div>
 
         <div class="form-group">
             <label for="stock-min">Estoque Mínimo</label>
-            <input type="number" id="stock-min" required asp-for="StockMin" />
+            <input type="number" id="stock-min" asp-for="StockMin" readonly />
         </div>
 
         <div class="form-group">
             <label for="stock-max">Estoque Máximo</label>
-            <input type="number" id="stock-max" required asp-for="StockMax" />
+            <input type="number" id="stock-max" asp-for="StockMax" readonly />
         </div>
 
         <div class="form-group">
             <button type="submit">Salvar</button>
-            <button type="submit" id="btn-exc" formaction="@Url.Action("Delete", "Product", new {codProd = Model.CodProd })">Excluir</button>
+            <!--Botão delete removido-->
         </div>
 
     </form>

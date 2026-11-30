@@ -109,25 +109,12 @@ namespace InventoryManagement.Services.Mappings
             var product = new Product
             {
                 CodProd = model.CodProd,
-                Description = model.Description,
+                Description = model.Description.ToUpper(),
                 Codvol = model.CodVol,
-                Mark = model.Mark,
+                Mark = model.Mark.ToUpper(),
                 Price = model.Price,
-                Active = model.Active,
+                Active = model.Active.ToUpper(),
                 DhCad = DateTime.Now, 
-
-                Stock = new List<Stock>
-                {
-                    new Stock
-                    {   
-                        Codprod = model.CodProd,
-                        Codlocal = model.CodLocal,
-                        Quantity = model.Quantity,
-                        StockMin = model.StockMin,
-                        StockMax = model.StockMax,
-                        Active = 'S'.ToString() //Depois rever essa linha, pra fazer sentido dentro da lógica de transferência de locais.
-                    }
-                },
 
                 Supplier = new List<Supplier>
                 {

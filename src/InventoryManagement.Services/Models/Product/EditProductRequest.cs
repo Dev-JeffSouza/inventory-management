@@ -10,13 +10,13 @@ namespace InventoryManagement.Services.Models.Product
 
         public decimal Cost { get; set; }
 
-        public decimal Quantity { get; set; }
+        //public decimal Quantity { get; set; }
 
-        public required decimal StockMin { get; set; }
+        //public required decimal StockMin { get; set; }
 
-        public required decimal StockMax { get; set; }
+        //public required decimal StockMax { get; set; }
 
-        public int CodLocal { get; set; }
+        //public int CodLocal { get; set; }
 
         public int CodSupplier { get; set; }
 

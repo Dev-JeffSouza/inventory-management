@@ -1,0 +1,69 @@
+﻿@using InventoryManagement.Web.Models.Panel
+@model IList<InventoryManagement.Web.Models.Partner.ListViewModel>
+
+@{
+    ViewData["Title"] = "Parceiros";
+    ViewData["Panel"] = Panel.Parceiros;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/list-partner.css" />
+}
+
+<div class="container-listpartner">
+    <div class="container-btn">
+        <a class="btn-register" asp-controller="Partner" asp-action="Create">Novo</a>
+    </div>
+
+    <table class="table-listpartner">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Nome</th>
+                <th>Razão Social</th>
+                <th>Tipo</th>
+                <th>Telefone</th>
+                <th>CPF/CNPJ</th>
+                <th>Ativo</th>
+                <th>Cadastro</th>
+                <th>Alteração</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @if (Model?.Count > 0)
+            {
+                @foreach (var partner in Model)
+                {
+                    <tr>
+                        <td>@partner.CodParc</td>
+                        <td>@partner.NameParc</td>
+                        <td>@partner.RazaoSocial</td>
+                        <td>@partner.TypePerson</td>
+                        <td>@partner.Phone</td>
+                        <td>@partner.CpfCnpj</td>
+                        <td>@partner.Active</td>
+                        <td>@partner.DhCad</td>
+                        <td>@partner.Dhalter</td>
+                        <td id="col-edit">
+                            <a class="btn-edit"
+                                >
+                                Editar
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td>Não há parceiros cadastrados.</td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+
+</div>

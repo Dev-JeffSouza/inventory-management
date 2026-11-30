@@ -12,7 +12,7 @@ namespace InventoryManagement.Repositories.Entities
 
         public string? RazaoSocial { get; set; }
 
-        public string? TypePerson { get; set; }
+        public required string? TypePerson { get; set; }
 
         public string? Phone { get; set; }
 

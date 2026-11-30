@@ -20,7 +20,6 @@ namespace InventoryManagement.Web.Controllers
             _productService = productService;
         }
 
-        //Criar
         [Route("create")]
         public IActionResult Create()
         {
@@ -99,10 +98,10 @@ namespace InventoryManagement.Web.Controllers
             return RedirectToAction("List","Product");
         }
 
-        [Route("delete/{codProd}")]
+       /* [Route("delete/{codProd}")]
         [HttpPost]
         public IActionResult Delete(EditViewModel model)
-        {
+        {   //ajustar aqui - CODLOCAL VINDO ZERO: 
             var result = _productService.Delete(codProd: model.CodProd, codLocal: model.CodLocal, codSupplier: model.CodSupplier);
 
             if (!result.Sucess)
@@ -112,7 +111,7 @@ namespace InventoryManagement.Web.Controllers
             }
 
             return RedirectToAction("List", "Product");
-        }
+        }*/
 
         private void LoadSelects(EditLoadViewModel? load = null)
         {

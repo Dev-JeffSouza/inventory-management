@@ -1,0 +1,55 @@
+﻿@using InventoryManagement.Web.Models.Panel
+@model InventoryManagement.Web.Models.Partner.CreateViewModel
+
+@{
+    ViewData["Title"] = "Cadastrar Parceiro";
+    ViewData["Panel"] = Panel.Parceiros;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/create-partner.css" />
+    <link rel="stylesheet" href="~/css/validate-forms.css" />
+}
+
+<div class="partner-create-container">
+    <span id="title-register">Cadastrar Parceiro</span>
+
+    <form class="partner-form validate-forms" novalidate asp-controller="Partner" asp-action="Create">
+
+        <div class="form-group">
+            <label for="nameparc">Nome</label>
+            <input type="text" id="nameparc" required asp-for="NameParc" />
+        </div>
+
+        <div class="form-group">
+            <label for="razaosocial">Razão Social</label>
+            <input type="text" id="razaosocial" asp-for="RazaoSocial" />
+        </div>
+
+        <div class="form-group">
+            <label for="slc-typeperson">Tipo de Pessoa</label>
+            <select id="slc-typeperson" class="form-select" required asp-items="ViewBag.TypePerson" asp-for="TypePerson">
+                <option value="" disabled selected hidden="hidden">Selecione</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Telefone</label>
+            <input type="text" id="phone" asp-for="Phone" />
+        </div>
+
+        <div class="form-group">
+            <label for="cpfcnpj">CPF/CNPJ</label>
+            <input type="text" id="cpfcnpj" asp-for="CpfCnpj" />
+        </div>
+
+        <div class="form-group">
+            <button type="submit">Cadastrar</button>
+        </div>
+
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/js/validate-forms.js"></script>
+}

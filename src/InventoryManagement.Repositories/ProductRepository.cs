@@ -12,7 +12,7 @@ namespace InventoryManagement.Repositories
 
         int? Delete(int codProd, int codLocal, int codSupplier);
 
-        Product? GetById(int codProd, int idLoc, int idForn);
+        Product? GetById(int codProd, int? codLocal = null, int? codSupplier = null);
 
         IList<Product> List();
 
@@ -137,7 +137,8 @@ namespace InventoryManagement.Repositories
         //REVER ESTE MÉTODO (IRÁ CONFLITAR COM TRANFERÊNCIAS ENTRE LOCAIS)
         public int? Update(Product product)
         {
-            var affectedRows = 0;
+            int affectedRows = 0;
+            int supplierRows = 0;
 
             using (var conn = new OracleConnection(connectionString))
             {
@@ -160,68 +161,16 @@ namespace InventoryManagement.Repositories
                             cmdProduct.Transaction = transaction;
                             cmdProduct.BindByName = true;
 
-                            cmdProduct.Parameters.Add(new OracleParameter(":DESCRIPTION", product.Description.ToUpper()));
+                            cmdProduct.Parameters.Add(new OracleParameter(":DESCRIPTION", product.Description));
                             cmdProduct.Parameters.Add(new OracleParameter(":CODVOL", product.Codvol));
                             cmdProduct.Parameters.Add(new OracleParameter(":MARK", product.Mark));
                             cmdProduct.Parameters.Add(new OracleParameter(":PRICE", product.Price));
-                            cmdProduct.Parameters.Add(new OracleParameter(":ACTIVE", product.Active.ToUpper()));
+                            cmdProduct.Parameters.Add(new OracleParameter(":ACTIVE", product.Active));
                             cmdProduct.Parameters.Add(new OracleParameter(":CODPROD", product.CodProd));
 
                             affectedRows = cmdProduct.ExecuteNonQuery();
                         }
-
-                        if (product.Stock != null && product.Stock.Count > 0)
-                        {
-                            string stockQuery = @"UPDATE ESTOQUE SET                                                
-                                                    QUANTIDADE = NVL(:QUANTIDADE, 0),                                                
-                                                    ESTMIN = NVL(:ESTOCKMIN, 0),                                                
-                                                    ESTMAX = NVL(:ESTOCKMAX, 0),                                                
-                                                    ATIVO = NVL(:ACTIVE,'S')                                             
-                                                 WHERE CODPROD = :CODPROD AND CODLOCAL = :CODLOCAL";
-
-                            string stockQueryInsert = @"INSERT INTO ESTOQUE (CODPROD, CODLOCAL, QUANTIDADE, ESTMIN, ESTMAX, ATIVO)                                                 
-                                                        VALUES (:CODPROD, NVL(:CODLOCAL, 1), NVL(:QUANTITY, 0), NVL(:ESTOCKMIN, 0),                                                         
-                                                        NVL(:ESTOCKMAX, 0), NVL(:ACTIVE,'S'))";
-
-                            foreach (var stock in product.Stock)
-                            {
-                                using (var cmdStock = new OracleCommand(stockQuery, conn))
-                                {
-                                    cmdStock.Transaction = transaction;
-                                    cmdStock.BindByName = true;
-
-                                    cmdStock.Parameters.Add(new OracleParameter(":CODPROD", product.CodProd));
-                                    cmdStock.Parameters.Add(new OracleParameter(":CODLOCAL", stock.Codlocal));
-                                    cmdStock.Parameters.Add(new OracleParameter(":QUANTIDADE", stock.Quantity));
-                                    cmdStock.Parameters.Add(new OracleParameter(":ESTOCKMIN", stock.StockMin));
-                                    cmdStock.Parameters.Add(new OracleParameter(":ESTOCKMAX", stock.StockMax));
-                                    cmdStock.Parameters.Add(new OracleParameter(":ACTIVE", 'S'.ToString()));
-
-                                    cmdStock.ExecuteNonQuery();
-
-                                    affectedRows = cmdStock.ExecuteNonQuery();
-
-                                    if (affectedRows == 0)
-                                    {
-                                        using (var cmdInsert = new OracleCommand(stockQueryInsert, conn))
-                                        {
-                                            cmdInsert.Transaction = transaction;
-                                            cmdInsert.BindByName = true;
-
-                                            cmdInsert.Parameters.Add(new OracleParameter(":CODPROD", product.CodProd));
-                                            cmdInsert.Parameters.Add(new OracleParameter(":CODLOCAL", (object?)stock.Codlocal ?? DBNull.Value));
-                                            cmdInsert.Parameters.Add(new OracleParameter(":QUANTITY", (object?)stock.Quantity ?? DBNull.Value));
-                                            cmdInsert.Parameters.Add(new OracleParameter(":ESTOCKMIN", (object?)stock.StockMin ?? DBNull.Value));
-                                            cmdInsert.Parameters.Add(new OracleParameter(":ESTOCKMAX", (object?)stock.StockMax ?? DBNull.Value));
-                                            cmdInsert.Parameters.Add(new OracleParameter(":ACTIVE", (object?)stock.Active ?? DBNull.Value));
-
-                                            cmdInsert.ExecuteNonQuery();
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
+                        
                         if (product.Supplier != null && product.Supplier.Count > 0)
                         {
                             string supplierQuery = @"UPDATE FORNECEDOR SET                                                
@@ -229,7 +178,7 @@ namespace InventoryManagement.Repositories
                                                     WHERE CODPROD = :CODPROD AND CODPARC = :CODPARC";
 
                             string supplierQueryInsert = @"INSERT INTO FORNECEDOR (CODPROD, CODPARC, CUSTO)                                                 
-                                                           VALUES (:CODPROD, :CODPARC, :CUSTO)";
+                                                           VALUES (:CODPROD, :CODPARC, :COST)";
 
                             foreach (var supplier in product.Supplier)
                             {
@@ -241,12 +190,10 @@ namespace InventoryManagement.Repositories
                                     cmdSupplier.Parameters.Add(new OracleParameter(":CODPROD", product.CodProd));
                                     cmdSupplier.Parameters.Add(new OracleParameter(":CODPARC", supplier.CodParc));
                                     cmdSupplier.Parameters.Add(new OracleParameter(":COST", supplier.Cost));
+                                    supplierRows = cmdSupplier.ExecuteNonQuery();
 
-                                    cmdSupplier.ExecuteNonQuery();
-
-                                    affectedRows = cmdSupplier.ExecuteNonQuery();
-
-                                    if (affectedRows == 0)
+                                    //Mudou o fornecedor, faz um insert (Mantendo outros vinculos)
+                                    if (supplierRows == 0)
                                     {
                                         using (var cmdInsertSup = new OracleCommand(supplierQueryInsert, conn))
                                         {
@@ -255,8 +202,7 @@ namespace InventoryManagement.Repositories
 
                                             cmdInsertSup.Parameters.Add(new OracleParameter(":CODPROD", product.CodProd));
                                             cmdInsertSup.Parameters.Add(new OracleParameter(":CODPARC", supplier.CodParc));
-                                            cmdInsertSup.Parameters.Add(new OracleParameter(":CUSTO", supplier.Cost));
-
+                                            cmdInsertSup.Parameters.Add(new OracleParameter(":COST", supplier.Cost));
                                             cmdInsertSup.ExecuteNonQuery();
                                         }
                                     }
@@ -312,7 +258,7 @@ namespace InventoryManagement.Repositories
                             cmdStock.ExecuteNonQuery();
                         }
 
-                        string productQuery = @"DELETE FROM PRODUTO WHERE CODPROD = :CODPROD";
+                        /*string productQuery = @"DELETE FROM PRODUTO WHERE CODPROD = :CODPROD";
 
                         using (var cmdProduct = new OracleCommand(productQuery, conn))
                         {
@@ -327,7 +273,7 @@ namespace InventoryManagement.Repositories
                                 transaction.Rollback();
                                 return affectedRows;
                             }
-                        }
+                        }*/
 
                         transaction.Commit();
                         return affectedRows;
@@ -342,7 +288,7 @@ namespace InventoryManagement.Repositories
             }
         }
 
-        public Product? GetById(int codProd, int idloc, int idsup)
+        public Product? GetById(int codProd, int? codLocal = null, int? codSupplier = null)
         {
             Product? product = null;
             using (var conn = new OracleConnection(connectionString))
@@ -357,7 +303,7 @@ namespace InventoryManagement.Repositories
                                     PRO.DHCAD, 
                                     PRO.CODVOL,
                                     NVL(FORN.CUSTO, 0) AS CUSTO, 
-                                    FORN.CODPARC,
+                                    NVL(FORN.CODPARC, 0) AS CODPARC,
                                     NVL(EST.QUANTIDADE, 0) AS QUANTIDADE, 
                                     NVL(EST.ESTMIN, 0) AS ESTMIN, 
                                     NVL(EST.ESTMAX, 0) AS ESTMAX,
@@ -365,17 +311,18 @@ namespace InventoryManagement.Repositories
                                 FROM PRODUTO PRO
                                 LEFT JOIN FORNECEDOR FORN 
                                    ON FORN.CODPROD = PRO.CODPROD 
-                                   AND FORN.CODPARC = :CODPARC
+                                   AND (:CODPARC IS NULL OR FORN.CODPARC = :CODPARC)
                                 LEFT JOIN ESTOQUE EST 
-                                   ON EST.CODPROD = PRO.CODPROD AND EST.CODLOCAL = :CODLOCAL
+                                   ON EST.CODPROD = PRO.CODPROD 
+                                   AND (:CODLOCAL IS NULL OR EST.CODLOCAL = :CODLOCAL)
                                 WHERE
                                     PRO.CODPROD = :CODPROD";
                 using (var cmd = new OracleCommand(query, conn))
                 {
                     cmd.BindByName = true;
 
-                    cmd.Parameters.Add(new OracleParameter(":CODPARC", idsup));
-                    cmd.Parameters.Add(new OracleParameter(":CODLOCAL", idloc));
+                    cmd.Parameters.Add(new OracleParameter(":CODPARC", (object?)codSupplier ?? DBNull.Value));
+                    cmd.Parameters.Add(new OracleParameter(":CODLOCAL", (object?)codLocal ?? DBNull.Value));
                     cmd.Parameters.Add(new OracleParameter(":CODPROD", codProd));
 
                     using (var reader = cmd.ExecuteReader())
@@ -458,7 +405,7 @@ namespace InventoryManagement.Repositories
             using (var conn = new OracleConnection(connectionString))
             {
                 conn.Open();
-                string query = @"SELECT CODPARC, NOMEPARC, ATIVO, DHCAD FROM PARCEIRO
+                string query = @"SELECT CODPARC, NOMEPARC, ATIVO, TIPPESSOA, DHCAD FROM PARCEIRO
                                 ORDER BY NOMEPARC ASC";
                 using (var cmd = new OracleCommand(query, conn))
                 {
@@ -471,6 +418,7 @@ namespace InventoryManagement.Repositories
                                 CodParc = Convert.ToInt32(reader["CODPARC"]),
                                 NameParc = reader["NOMEPARC"].ToString()!,
                                 Active = reader["ATIVO"].ToString()!,
+                                TypePerson = reader["TIPPESSOA"].ToString(),
                                 DhCad = Convert.ToDateTime(reader["DHCAD"])
 
                             };
@@ -530,25 +478,26 @@ namespace InventoryManagement.Repositories
                                     PRO.DESCRPROD, 
                                     PRO.CODVOL, 
                                     VOL.DESCRVOL, 
-                                    FORN.CODPARC, 
+                                    NVL(FORN.CODPARC, 0) AS CODPARC,
                                     NVL(FORN.CUSTO, 0) AS CUSTO, 
                                     NVL(EST.QUANTIDADE, 0) AS QUANTIDADE, 
                                     NVL(EST.ESTMIN, 0) AS ESTMIN, 
                                     NVL(EST.ESTMAX, 0) AS ESTMAX, 
-                                    LOC.CODLOCAL, 
-                                    NVL(LOC.DESCRLOCAL,'SEM LOCAL') AS DESCRLOCAL, 
+                                    NVL(LOC.CODLOCAL, 0) AS CODLOCAL,
+                                    NVL(LOC.DESCRLOCAL,'NÃO CADASTRADO') AS DESCRLOCAL, 
                                     NVL(PAR.NOMEPARC,'SEM FORNECEDOR') AS NOMEPARC, 
+                                    PAR.TIPPESSOA,
                                     PRO.MARCA, 
                                     PRO.PRECO, 
                                     PRO.DHCAD, 
                                     PRO.DHALTER, 
                                     DECODE(PRO.ATIVO,'S','Sim','N','Não') AS ATIVO
                                 FROM PRODUTO PRO
-                                JOIN ESTOQUE EST ON EST.CODPROD = PRO.CODPROD
-                                JOIN LOCAL LOC ON LOC.CODLOCAL = EST.CODLOCAL
-                                JOIN VOLUME VOL ON VOL.CODVOL = PRO.CODVOL
-                                JOIN FORNECEDOR FORN ON FORN.CODPROD = PRO.CODPROD
-                                JOIN PARCEIRO PAR ON PAR.CODPARC = FORN.CODPARC
+                                LEFT JOIN ESTOQUE EST ON EST.CODPROD = PRO.CODPROD
+                                LEFT JOIN LOCAL LOC ON LOC.CODLOCAL = EST.CODLOCAL
+                                LEFT JOIN VOLUME VOL ON VOL.CODVOL = PRO.CODVOL
+                                LEFT JOIN FORNECEDOR FORN ON FORN.CODPROD = PRO.CODPROD
+                                LEFT JOIN PARCEIRO PAR ON PAR.CODPARC = FORN.CODPARC
                                 ORDER BY PRO.CODPROD ASC
                                 FETCH FIRST 100 ROWS ONLY";
 
@@ -581,12 +530,13 @@ namespace InventoryManagement.Repositories
 
                                     {   CodProd = Convert.ToInt32(reader["CODPROD"]),
                                         CodParc = Convert.ToInt32(reader["CODPARC"]),
-                                        Cost = reader["CUSTO"] != DBNull.Value ? Convert.ToDecimal(reader["CUSTO"]) : 0,
+                                        Cost = Convert.ToDecimal(reader["CUSTO"]),
 
                                         Partner = new Partner
                                         {
                                             NameParc = reader["NOMEPARC"].ToString()!,
                                             Active = reader["ATIVO"].ToString()!,
+                                            TypePerson = reader["TIPPESSOA"].ToString(),
                                             DhCad = Convert.ToDateTime(reader["DHCAD"])
                                         }
                                     }

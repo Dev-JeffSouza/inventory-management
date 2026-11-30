@@ -67,8 +67,7 @@ namespace InventoryManagement.Services
         {
             var result = new EditProductResult();
             
-            //OBS: Desncessário na Action Edit, pois no caso de um update poderá retornar null por não existir correspondência no banco (criei fallbacks no repositótio).
-            var existingProduct = _productRepository.GetById(request.CodProd, request.CodLocal, request.CodSupplier);
+            var existingProduct = _productRepository.GetById(request.CodProd);
 
             if (existingProduct == null)
             {
@@ -91,7 +90,7 @@ namespace InventoryManagement.Services
         {
             var result = new DeleteProductResult();
             
-            var exists = _productRepository.GetById(codProd: codProd, idLoc: codLocal, idForn: codSupplier);
+            var exists = _productRepository.GetById(codProd: codProd, codLocal: codLocal, codSupplier: codSupplier);
 
             if(exists == null)
             {
