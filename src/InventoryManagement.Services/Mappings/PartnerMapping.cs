@@ -36,5 +36,20 @@ namespace InventoryManagement.Services.Mappings
                 Dhalter = result.Dhalter
             };
         }
+
+        public static Partner MaptToPartner(this EditPartnerRequest request)
+        {
+            return new Partner
+            {
+                CodParc = request.CodParc,
+                NameParc = request.NameParc.ToUpper(),
+                RazaoSocial = request.RazaoSocial?.ToUpper(),
+                TypePerson = request.TypePerson,
+                Phone = request.Phone,
+                CpfCnpj = request.CpfCnpj,
+                Active = request.Active,
+                DhCad = DateTime.Now //(Não é utilizado na repository)
+            };
+        }
     }
 }

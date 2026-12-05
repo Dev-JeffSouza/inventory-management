@@ -23,7 +23,7 @@ namespace InventoryManagement.Web.Controllers
         [Route("create")]
         public IActionResult Create()
         {
-            LoadSelect();
+            LoadSelects();
             return View();
         }
 
@@ -33,7 +33,7 @@ namespace InventoryManagement.Web.Controllers
         {
             if (!ModelState.IsValid)
             {
-                LoadSelect();
+                LoadSelects();
                 return View(model);
             }
 
@@ -42,7 +42,7 @@ namespace InventoryManagement.Web.Controllers
             if (!result.Sucess)
             {
                 ViewData["Erro"] = result.ErroMenssage;
-                LoadSelect();
+                LoadSelects();
                 return View(model);
             }
 
@@ -57,12 +57,61 @@ namespace InventoryManagement.Web.Controllers
             return View(listResult);
         }
 
-        private void LoadSelect()
+        [Route("edit/{codParc}")]
+        public IActionResult Edit(int codParc)
         {
-            ViewBag.TypePerson = GetTypePerson();
+            var partner = _partnerService.GetById(codParc);
+            var model = partner?.MapToEditViewModel();
+            LoadSelects(model!.TypePerson, model!.Active);
+
+            return View(model);
         }
 
-        private List<SelectListItem> GetTypePerson()
+        [Route("edit/{codParc}")]
+        [HttpPost]
+        public IActionResult Edit(EditViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                LoadSelects(model.TypePerson, model.Active);
+                return View(model);
+            }
+            ;
+
+            var result = _partnerService.Edit(model.MapToEditPartnerRequest());
+
+            if (!result.Sucess)
+            {
+                ViewData["Erro"] = result.ErroMenssage;
+                LoadSelects(model.TypePerson, model.Active);
+                return View(model);
+            }
+
+            return RedirectToAction("List", "Partner");
+        }
+
+        [Route("delete/{codParc}")]
+        [HttpPost]
+        public IActionResult Delete(int codParc)
+        {
+            var result = _partnerService.Delete(codParc);
+
+            if (!result.Sucess)
+            {
+                TempData["Erro"] = result.ErroMenssage;
+                return RedirectToAction("Edit", "Partner", new { codParc });
+            }
+
+            return RedirectToAction("List", "Partner");
+        }
+
+        private void LoadSelects(string? selectedType = null, string? selectedActive = null)
+        {
+            ViewBag.TypePerson = GetTypePerson(selectedType);
+            ViewBag.Active = GetActive(selectedActive);
+        }
+
+        private List<SelectListItem> GetTypePerson(string? selectedType = null)
         {
             return new List<SelectListItem>
             {
@@ -70,12 +119,33 @@ namespace InventoryManagement.Web.Controllers
                 {
                     Value = "F",
                     Text = "Física",
+                    Selected = selectedType == "F"
                 },
 
                 new SelectListItem
                 {
                     Value = "J",
-                    Text = "Jurídica"
+                    Text = "Jurídica",
+                    Selected = selectedType == "J"
+                }
+            };
+        }
+
+        private List<SelectListItem> GetActive(string? selectedActive = null)
+        {
+            return new List<SelectListItem>
+            {
+                new SelectListItem
+                {
+                    Value = "S",
+                    Text = "Sim",
+                    Selected = selectedActive == "S"
+                },
+                new SelectListItem
+                {
+                    Value = "N",
+                    Text = "Não",
+                    Selected = selectedActive == "N"
                 }
             };
         }

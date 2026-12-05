@@ -1,0 +1,68 @@
+﻿@using InventoryManagement.Web.Models.Panel
+@model InventoryManagement.Web.Models.Partner.EditViewModel
+
+@{
+    ViewData["Title"] = "Parceiros";
+    ViewData["Panel"] = Panel.Parceiros;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/edit-partner.css" />
+    <link rel="stylesheet" href="~/css/validate-forms.css" />
+}
+
+<div class="partner-edit-container">
+    <span id="title-register">Editar Parceiro</span>
+
+    <form class="partner-form validate-forms" novalidate asp-controller="Partner" asp-action="Edit">
+
+        <div class="form-group">
+            <label for="codparc">Código</label>
+            <input type="text" id="codparc" required asp-for="CodParc" readonly/>
+        </div>
+
+        <div class="form-group">
+            <label for="nameparc">Nome</label>
+            <input type="text" id="nameparc" required asp-for="NameParc" />
+        </div>
+
+        <div class="form-group">
+            <label for="razaosocial">Razão Social</label>
+            <input type="text" id="razaosocial" asp-for="RazaoSocial" />
+        </div>
+
+        <div class="form-group">
+            <label for="slc-typeperson">Tipo de Pessoa</label>
+            <select id="slc-typeperson" class="form-select" required asp-items="ViewBag.TypePerson" asp-for="TypePerson">
+                <option value="" disabled selected hidden="hidden">Selecione</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Telefone</label>
+            <input type="text" id="phone" asp-for="Phone" />
+        </div>
+
+        <div class="form-group">
+            <label for="cpfcnpj">CPF/CNPJ</label>
+            <input type="text" id="cpfcnpj" asp-for="CpfCnpj" />
+        </div>
+
+        <div class="form-group">
+            <label for="slc-active">Ativo</label>
+            <select id="slc-active" class="form-select" required asp-items="ViewBag.Active" asp-for="Active">
+                <option value="" disabled selected hidden="hidden">Selecione</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <button type="submit">Salvar</button>
+            <button type="submit" id="btn-exc" formaction="@Url.Action("Delete", "Partner", new { codParc = Model.CodParc })">Excluir</button>
+        </div>
+
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/js/validate-forms.js"></script>
+}

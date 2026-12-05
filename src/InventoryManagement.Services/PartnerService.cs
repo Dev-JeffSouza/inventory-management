@@ -10,6 +10,12 @@ namespace InventoryManagement.Services
     {
         CreatePartnerResult Create(CreatePartnerRequest request);
 
+        EditPartnerResult Edit(EditPartnerRequest request);
+
+        EditPartnerResult Delete(int codParc);
+
+        PartnerResult? GetById(int codParc);
+
         IList<PartnerResult>? List();
     }
 
@@ -30,14 +36,76 @@ namespace InventoryManagement.Services
 
             var affectedRows = _partnerRepository.Insert(request.MapToPartner());
 
-            if(affectedRows == 0  || affectedRows ==  null)
-            {   
+            if (affectedRows == 0 || affectedRows == null)
+            {
                 result.ErroMenssage = "Não foi possível cadastrar o Parceiro. Tente novamente mais tarde.";
                 return result;
             }
 
             result.Sucess = true;
             return result;
+        }
+
+        public EditPartnerResult Edit(EditPartnerRequest request)
+        {
+            var result = new EditPartnerResult();
+
+            var exists = _partnerRepository.GetById(request.CodParc);
+
+            if (exists == null)
+            {
+                result.ErroMenssage = "Não foi possível localizar o Parceiro. Tente novamente mais tarde.";
+                return result;
+            }
+
+            var affectedRows = _partnerRepository.Update(request.MaptToPartner());
+
+            if (affectedRows == 0)
+            {
+                result.ErroMenssage = "Não foi possível atualizar o Parceiro. Tente novamente mais tarde.";
+                return result;
+            }
+
+            result.Sucess = true;
+            return result;
+        }
+
+        public EditPartnerResult Delete(int codParc)
+        {
+            var result = new EditPartnerResult();
+
+            var exists = _partnerRepository.GetById(codParc);
+
+            if (exists == null)
+            {
+                result.ErroMenssage = "Não foi possível localizar o Parceiro. Tente novamente mais tarde.";
+                return result;
+            }
+
+            var constr = _partnerRepository.GetConstraints(codParc);
+
+            if (constr > 0)
+            {
+                result.ErroMenssage = "Não é possível excluir este Parceiro porque ele possui vínculos de fornecimento com produtos.";
+                return result;
+            }
+
+            var affectedRows = _partnerRepository.Delete(codParc);
+
+            if (affectedRows == 0)
+            {
+                result.ErroMenssage = "Não foi possível excluir o Parceiro. Tente novamente mais tarde.";
+                return result;
+            }
+
+            result.Sucess = true;
+            return result;
+        }
+
+        public PartnerResult? GetById(int codParc)
+        {
+            var partner = _partnerRepository.GetById(codParc);
+            return partner?.MapToPartnerResult();
         }
 
         public IList<PartnerResult>? List()
