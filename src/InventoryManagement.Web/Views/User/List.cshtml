@@ -1,0 +1,67 @@
+﻿@using InventoryManagement.Web.Models.Panel;
+@model List<InventoryManagement.Web.Models.User.ListViewModel>
+
+@{
+    ViewData["Title"] = "Usuários";
+    ViewData["Panel"] = Panel.Users;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/list-user.css" />
+}
+
+<div class="container-listuser">
+    <div class="container-btn">
+        <a class="btn-register" asp-controller="User" asp-action="Create">Novo</a>
+    </div>
+
+    <table class="table-listuser">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Senha</th>
+                <th>Ativo</th>
+                <th>Login</th>
+                <th>Função</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @if (Model?.Count > 0)
+            {
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@user.CodUsu</td>
+                        <td>@user.UserName</td>
+                        <td>@user.Email</td>
+                        <td>@user.Password</td>
+                        <td>@user.Active</td>
+                        <td>@user.Login</td>
+                        <td>@user.RoleName</td>
+                        <td id="col-edit">
+                            <a class="btn-edit"
+                               asp-controller="User"
+                               asp-action="Edit"
+                               asp-route-id="@user.CodUsu">
+                                Editar
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td>Não há usuários cadastrados.</td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+
+</div>

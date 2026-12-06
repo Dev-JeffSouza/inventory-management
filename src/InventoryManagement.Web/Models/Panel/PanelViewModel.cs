@@ -8,9 +8,10 @@
     public enum Panel
     {
         Home,
-        Produtos,
-        Locais,
-        Parceiros,
-        Transferências
+        Products,
+        Locations,
+        Partners,
+        Users,
+        Transfers
     }
 }
