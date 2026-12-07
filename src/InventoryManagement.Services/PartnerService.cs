@@ -36,7 +36,7 @@ namespace InventoryManagement.Services
 
             var affectedRows = _partnerRepository.Insert(request.MapToPartner());
 
-            if (affectedRows == 0 || affectedRows == null)
+            if (affectedRows == 0)
             {
                 result.ErroMenssage = "Não foi possível cadastrar o Parceiro. Tente novamente mais tarde.";
                 return result;

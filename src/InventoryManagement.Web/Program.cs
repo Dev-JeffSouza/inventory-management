@@ -1,6 +1,8 @@
 using InventoryManagement.Repositories;
+using InventoryManagement.Repositories.Entities;
 using InventoryManagement.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,6 +30,8 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<ILocationService, LocationService>();
 builder.Services.AddScoped<IPartnerService, PartnerService>();
+//Hash de senha para o UserService
+builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
 //Inicialização das interfaces com a connectionString
 builder.Services.AddScoped<IUserRepository, UserRepository>(u => new UserRepository(connectionString!));

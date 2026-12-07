@@ -10,7 +10,7 @@ using System.Security.Claims;
 
 namespace InventoryManagement.Web.Controllers
 {
-    [Route("user")]   
+    [Route("user")]
 
     public class UserController : Controller
     {
@@ -46,7 +46,9 @@ namespace InventoryManagement.Web.Controllers
 
             var claims = new List<Claim>
             {
-                new(ClaimTypes.NameIdentifier, model.Login)
+                new(ClaimTypes.NameIdentifier, model.Login), 
+                new(ClaimTypes.Role, result.Role!),
+                new("Id", result.codUsu.ToString()!)
             };
 
             var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
@@ -79,7 +81,6 @@ namespace InventoryManagement.Web.Controllers
             return View();
         }
 
-
         [Route("create")]
         [HttpPost]
         public IActionResult Create(CreateViewModel model)
@@ -108,27 +109,96 @@ namespace InventoryManagement.Web.Controllers
             return View(users?.Select(u => u.MapToListViewModel()).ToList());
         }
 
-        private void LoadSelects(string? selectedRole = null)
+        [Route("edit/{codUsu}")]
+        public IActionResult Edit(int codUsu)
+        {
+            var user = _userService.GetById(codUsu);
+
+            if (user == null)
+            {
+                TempData["Erro"] = "Erro ao obter usuário.";
+                return RedirectToAction("List", "User");
+            }
+
+            LoadSelects(user.CodRole.ToString(), user.Active);
+            return View(user.MapToEditViewModel());
+        }
+
+        [Route("edit/{codUsu}")]
+        [HttpPost]
+        public IActionResult Edit(EditViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                LoadSelects(model.CodRole.ToString(), model.Active);
+                return View(model);
+            }
+            var result = _userService.Edit(model.MapToEditRequest());
+
+            if (!result.Sucess)
+            {
+                TempData["Erro"] = result.ErroMenssage;
+                return RedirectToAction("Edit", new { codUsu = model.CodUsu });
+            }
+            return RedirectToAction("List", "User");
+        }
+
+        [Route("delete/{codUsu}")]
+        public IActionResult Delete(int codUsu)
+        {   
+            var currentUserId = int.Parse(User.FindFirst("Id")!.Value ?? "0");
+            var result = _userService.Delete(codUsu, currentUserId);
+
+            if (!result.Sucess)
+            {
+                TempData["Erro"] = result.ErroMenssage;
+                return RedirectToAction("Edit", new { codUsu });
+            }
+
+            return RedirectToAction("List", "User");
+        }
+
+        private void LoadSelects(string? selectedRole = null, string? selectedActive = null)
         {
             ViewBag.Roles = GetRoles(selectedRole);
+            ViewBag.Active = GetActive(selectedActive);
         }
 
         private List<SelectListItem> GetRoles(string? selectedRole = null)
         {
             return new List<SelectListItem>
             {
-                new SelectListItem 
-                { 
-                    Value = ((int)Role.Administrador).ToString(), 
+                new SelectListItem
+                {
+                    Value = ((int)Role.Administrador).ToString(),
                     Text = Role.Administrador.ToString(),
                     Selected = selectedRole == ((int)Role.Administrador).ToString()
                 },
 
-                new SelectListItem 
-                { 
-                    Value = ((int)Role.Operador).ToString(), 
+                new SelectListItem
+                {
+                    Value = ((int)Role.Operador).ToString(),
                     Text = Role.Operador.ToString(),
                     Selected = selectedRole == ((int)Role.Operador).ToString()
+                }
+            };
+        }
+
+        private List<SelectListItem> GetActive(string? selectedActive = null)
+        {
+            return new List<SelectListItem>
+            {
+                new SelectListItem
+                {
+                    Value = "S",
+                    Text = "Sim",
+                    Selected = selectedActive == "S"
+                },
+                new SelectListItem
+                {
+                    Value = "N",
+                    Text = "Não",
+                    Selected = selectedActive == "N"
                 }
             };
         }

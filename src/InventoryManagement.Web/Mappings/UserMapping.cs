@@ -26,11 +26,38 @@ namespace InventoryManagement.Web.Mappings
                 CodUsu = result.CodUsu,
                 UserName = result.UserName,
                 Email = result.Email,
-                Password = result.Password,
                 Active = result.Active,
                 Login = result.Login,
                 CodRole = result.CodRole,
                 RoleName = result.RoleName
+            };
+        }
+
+        public static EditViewModel MapToEditViewModel(this ListUserResult result)
+        {
+            return new EditViewModel
+            {
+                CodUsu = result.CodUsu,
+                UserName = result.UserName,
+                Email = result.Email,
+                Password = string.Empty,
+                Active = result.Active,
+                Login = result.Login,
+                CodRole = result.CodRole
+            };
+        }
+
+        public static EditUserRequest MapToEditRequest(this EditViewModel request)
+        {
+            return new EditUserRequest
+            {
+                CodUsu = request.CodUsu,
+                UserName = request.UserName,
+                Email = request.Email,
+                Password = request.Password,
+                Active = request.Active,
+                Login = request.Login,
+                CodRole = request.CodRole
             };
         }
     }

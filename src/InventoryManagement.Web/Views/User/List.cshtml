@@ -21,7 +21,6 @@
                 <th>Código</th>
                 <th>Nome</th>
                 <th>Email</th>
-                <th>Senha</th>
                 <th>Ativo</th>
                 <th>Login</th>
                 <th>Função</th>
@@ -39,7 +38,6 @@
                         <td>@user.CodUsu</td>
                         <td>@user.UserName</td>
                         <td>@user.Email</td>
-                        <td>@user.Password</td>
                         <td>@user.Active</td>
                         <td>@user.Login</td>
                         <td>@user.RoleName</td>
@@ -47,7 +45,7 @@
                             <a class="btn-edit"
                                asp-controller="User"
                                asp-action="Edit"
-                               asp-route-id="@user.CodUsu">
+                               asp-route-codUsu="@user.CodUsu">
                                 Editar
                             </a>
                         </td>

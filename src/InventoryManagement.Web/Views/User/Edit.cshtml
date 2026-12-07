@@ -1,0 +1,69 @@
+﻿@using InventoryManagement.Web.Models.Panel;
+@model InventoryManagement.Web.Models.User.EditViewModel;
+
+@{
+    ViewData["Title"] = "Editar Usuário";
+    ViewData["Panel"] = Panel.Users;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/edit-user.css" />
+    <link rel="stylesheet" href="~/css/validate-forms.css" />
+}
+
+<div class="user-edit-container">
+    <span id="title-register">Editar Usuário</span>
+
+    <form class="user-form validate-forms" novalidate asp-controller="User" asp-action="Edit">
+
+        <div class="form-group">
+            <label for="codusu">Código</label>
+            <input type="text" id="codusu" required asp-for="CodUsu" readonly />
+        </div>
+
+        <div class="form-group">
+            <label for="username">Nome de Usuário</label>
+            <input type="text" id="username" required asp-for="UserName" />
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required asp-for="Email" />
+        </div>
+
+        <div class="form-group">
+            <label for="password">Senha</label>
+            <input type="password" id="password" asp-for="Password" />
+        </div>
+
+        <div class="form-group">
+            <label for="slc-active">Ativo</label>
+            <select id="slc-active" class="form-select" required asp-items="ViewBag.Active" asp-for="Active">
+                <option value="" disabled selected hidden="">Selecione</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="login">Login</label>
+            <input type="text" id="login" required asp-for="Login" />
+        </div>
+
+        <div class="form-group">
+            <label for="slc-role">Função</label>
+            <select id="slc-role" class="form-select" required asp-items="ViewBag.Roles" asp-for="CodRole">
+                <option value="" disabled selected hidden="">Selecione</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <button type="submit">Salvar</button>
+            <button type="submit" id="btn-exc" formaction="@Url.Action("Delete", "User", new { id = Model.CodUsu })">Excluir</button>
+        </div>
+
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/js/validate-forms.js"></script>
+}
+
