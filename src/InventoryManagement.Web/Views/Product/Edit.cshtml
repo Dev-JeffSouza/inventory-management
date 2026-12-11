@@ -18,7 +18,7 @@
 
         <div class="form-group">
             <label for="codprod">Código</label>
-            <input type="text" id="codprod" asp-for="CodProd" readonly/>
+            <input type="text" id="codprod" asp-for="CodProd" readonly />
         </div>
 
         <div class="form-group">
@@ -68,10 +68,9 @@
         </div>
 
         <div class="form-group">
-            <label for="slc-stock-location">Local de Estoque</label>
-            <select id="slc-stock-location" class="form-select" asp-items="ViewBag.Location" asp-for="CodLocal" disabled>
-                <option value="" disabled selected hidden="">Selecione</option>
-            </select>
+            <label for="stock-location">Local de Estoque</label>
+            <input type="text" id="stock-location-desc" value="@ViewBag.LocationDesc" readonly />
+            <input type="hidden" id="stock-location" asp-for="CodLocal" />
         </div>
 
         <div class="form-group">
@@ -86,7 +85,11 @@
 
         <div class="form-group">
             <button type="submit">Salvar</button>
-            <!--Botão delete removido-->
+            <button id="btn-exc"
+                    formaction="@Url.Action("Delete", "Product", new { id = Model.CodProd, idloc = Model.CodLocal, idsup = Model.CodSupplier })"
+                    type="submit">
+                Excluir
+            </button>
         </div>
 
     </form>

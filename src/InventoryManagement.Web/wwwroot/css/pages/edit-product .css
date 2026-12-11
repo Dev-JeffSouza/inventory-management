@@ -44,7 +44,7 @@
     .form-group #stock-min:read-only,
     .form-group #stock-max:read-only,
     .form-group #stock:read-only,
-    .form-group #slc-stock-location:disabled {
+    .form-group #stock-location-desc:read-only {
         background-color: #f8f9fa;
         color: #495057;
         border-color: #ced4da;
@@ -73,13 +73,16 @@
         box-sizing: border-box;
         transition: border-color 0.2s, box-shadow 0.2s;
     }
+        .product-form input:not(#codprod, #stock, #stock-location-desc, #stock-max, #stock-min):focus,
+        .product-form select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
 
-    .product-form input:focus,
-    .product-form select:focus {
-        outline: none;
-        border-color: #2563eb;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-    }
+.product-form #codprod, #stock, #stock-location-desc, #stock-max, #stock-min:focus {
+    outline: none;
+}
 
 .product-form button[type="submit"] {
     width: fit-content;

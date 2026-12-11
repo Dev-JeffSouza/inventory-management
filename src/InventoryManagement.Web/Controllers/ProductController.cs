@@ -29,10 +29,10 @@ namespace InventoryManagement.Web.Controllers
 
         [Route("create")]
         [HttpPost]
-        public IActionResult Create (CreateViewModel model)
+        public IActionResult Create(CreateViewModel model)
         {
             if (!ModelState.IsValid)
-            {  
+            {
                 LoadSelects();
                 return View(model);
             }
@@ -45,21 +45,20 @@ namespace InventoryManagement.Web.Controllers
                 LoadSelects();
                 return View(model);
             }
-
-            return RedirectToAction("List", "Product"); 
+            return RedirectToAction("List", "Product");
 
         }
 
         [Route("list")]
         public IActionResult List()
-        {   
+        {
             var listResult = _productService.List();
             var result = listResult.Select(p => p.MapToProductListViewModel()).ToList();
             return View(result);
         }
 
         [Route("edit/{id}/{idloc}/{idsup}")]
-        public IActionResult Edit (int id, int idloc, int idsup)
+        public IActionResult Edit(int id, int idloc, int idsup)
         {
             var product = _productService.GetById(id, idloc, idsup);
 
@@ -80,7 +79,7 @@ namespace InventoryManagement.Web.Controllers
         public IActionResult Edit(EditViewModel model)
         {
             if (!ModelState.IsValid)
-            {  
+            {
                 LoadSelects();
                 return View(model);
             }
@@ -95,30 +94,33 @@ namespace InventoryManagement.Web.Controllers
                 return View(model);
             }
 
-            return RedirectToAction("List","Product");
+            return RedirectToAction("List", "Product");
         }
 
-       /* [Route("delete/{codProd}")]
+        [Route("delete/{codProd}")]
         [HttpPost]
         public IActionResult Delete(EditViewModel model)
-        {   //ajustar aqui - CODLOCAL VINDO ZERO: 
+        {   
             var result = _productService.Delete(codProd: model.CodProd, codLocal: model.CodLocal, codSupplier: model.CodSupplier);
 
             if (!result.Sucess)
             {
                 TempData["Erro"] = result.ErroMenssage;
-                return RedirectToAction("Edit", "Product", new { id = model.CodProd, idloc = model.CodLocal, idsup = model.CodSupplier});
+                return RedirectToAction("Edit", "Product", new { id = model.CodProd, idloc = model.CodLocal, idsup = model.CodSupplier });
             }
 
             return RedirectToAction("List", "Product");
-        }*/
+        }
 
         private void LoadSelects(EditLoadViewModel? load = null)
         {
+            var locationDesc = GetLocation(load?.CodLocal);
+
             ViewBag.Volume = GetVolume(load?.CodVol);
             ViewBag.Partner = GetPartner(load?.CodSupplier);
             ViewBag.Location = GetLocation(load?.CodLocal);
             ViewBag.Active = GetActive(load?.Active);
+            ViewBag.LocationDesc = locationDesc.FirstOrDefault(l => l.Selected)?.Text ?? string.Empty;
         }
 
         private List<SelectListItem> GetVolume(int? selectedCodvol = null)
@@ -160,7 +162,7 @@ namespace InventoryManagement.Web.Controllers
         }
 
         private List<SelectListItem> GetActive(string? selectedActive = null)
-        {   
+        {
             return new List<SelectListItem>
             {
                 new SelectListItem

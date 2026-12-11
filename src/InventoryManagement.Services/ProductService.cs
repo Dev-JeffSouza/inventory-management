@@ -53,7 +53,7 @@ namespace InventoryManagement.Services
            
             var affectedRows = _productRepository.Insert(request.MapToProduct());
 
-            if (affectedRows == 0 || affectedRows == null)
+            if (affectedRows == 0)
             {
                 result.ErroMenssage = "Erro ao criar o produto.";
                 return result;
@@ -94,18 +94,13 @@ namespace InventoryManagement.Services
 
             if(exists == null)
             {
-                result.ErroMenssage = "Produto não econtrado.";
+                result.ErroMenssage = "Produto não encontrado.";
                 return result;
             }
 
-            var affectedRows = _productRepository.Delete(codProd: codProd, codLocal: codLocal, codSupplier: codSupplier) ?? 0;
-            if (affectedRows == -2292)
-            {
-                result.ErroMenssage = "O produto selecionado possui vinculos ativos com outros locais de estoque ou fornecedores. Realize o procedimento de transferência entre locais para efetuar a exclusão definitiva do produto.";
-                return result;
-            }
+            var affectedRows = _productRepository.Delete(codProd: codProd, codLocal: codLocal, codSupplier: codSupplier);
 
-            else if (affectedRows == 0)
+            if (affectedRows == 0)
             {
                 result.ErroMenssage = "Não foi possível concluir a exclusão do produto";
                 return result;

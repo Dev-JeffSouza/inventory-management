@@ -151,7 +151,7 @@ namespace InventoryManagement.Repositories
             using (var conn = new OracleConnection(connectionString))
             {
                 conn.Open();
-                string query = @"SELECT US.CODUSU, US.NOMEUSU, US.EMAIL, US.ATIVO, US.LOGIN, PA.CODPAPEL, PA.DESCRICAO
+                string query = @"SELECT US.CODUSU, US.NOMEUSU, US.EMAIL, DECODE(US.ATIVO,'S','Sim','N','Não') AS ATIVO, US.LOGIN, PA.CODPAPEL, PA.DESCRICAO
                                  FROM USUARIO US
                                  JOIN PAPEL PA ON US.CODPAPEL = PA.CODPAPEL
                                  ORDER BY US.CODUSU ASC         
@@ -200,6 +200,7 @@ namespace InventoryManagement.Repositories
                 {
                     cmd.BindByName = true;
                     cmd.Parameters.Add(new OracleParameter(":CODUSU", codUsu));
+
                     using (var reader = cmd.ExecuteReader())
                     {
                         if (reader.Read())
@@ -224,7 +225,5 @@ namespace InventoryManagement.Repositories
             }
             return user;
         }
-
-
     }
 }

@@ -6,11 +6,13 @@ namespace InventoryManagement.Repositories
 {
     public interface IProductRepository
     {
-        int? Insert(Product product);
+        int Insert(Product product);
 
-        int? Update(Product product);
+        int Update(Product product);
 
-        int? Delete(int codProd, int codLocal, int codSupplier);
+        int Delete(int codProd, int codLocal, int codSupplier);
+
+        int GetConstraint(int codProd, OracleConnection conn, OracleTransaction transaction);
 
         Product? GetById(int codProd, int? codLocal = null, int? codSupplier = null);
 
@@ -30,10 +32,10 @@ namespace InventoryManagement.Repositories
 
         }
 
-        public int? Insert(Product product)
+        public int Insert(Product product)
         {
-            int? productId = null;
-            int? affectedRows = null;
+            int? productId = 0;
+            int affectedRows;
 
             using (var conn = new OracleConnection(connectionString))
             {
@@ -73,7 +75,8 @@ namespace InventoryManagement.Repositories
 
                         if (productId == null)
                         {
-                            return null;
+                            transaction.Rollback();
+                            return 0;
                         }
 
                         if (product.Stock != null && product.Stock.Count > 0)
@@ -135,7 +138,7 @@ namespace InventoryManagement.Repositories
         }
 
         //REVER ESTE MÉTODO (IRÁ CONFLITAR COM TRANFERÊNCIAS ENTRE LOCAIS)
-        public int? Update(Product product)
+        public int Update(Product product)
         {
             int affectedRows = 0;
             int supplierRows = 0;
@@ -170,7 +173,7 @@ namespace InventoryManagement.Repositories
 
                             affectedRows = cmdProduct.ExecuteNonQuery();
                         }
-                        
+
                         if (product.Supplier != null && product.Supplier.Count > 0)
                         {
                             string supplierQuery = @"UPDATE FORNECEDOR SET                                                
@@ -222,7 +225,7 @@ namespace InventoryManagement.Repositories
             }
         }
 
-        public int? Delete(int codProd, int codLocal, int codSupplier)
+        public int Delete(int codProd, int codLocal, int codSupplier)
         {
             int affectedRows = 0;
 
@@ -243,9 +246,9 @@ namespace InventoryManagement.Repositories
 
                             cmdSupplier.Parameters.Add(new OracleParameter(":CODPROD", codProd));
                             cmdSupplier.Parameters.Add(new OracleParameter(":CODPARC", codSupplier));
-                            cmdSupplier.ExecuteNonQuery();
+                            affectedRows += cmdSupplier.ExecuteNonQuery();
                         }
-
+                        /*VERIFICAR DEPOIS ESSA REGRA DE NEGÓCIO, POIS AO EXCLUIR O LOCAL, NA LISTAGEM, AS DEMAIS LINHAS FICAM COMO NÃO CADASTRADO O LOCAL.(MODELAGEM)*/
                         string stockQuery = @"DELETE FROM ESTOQUE WHERE CODPROD = :CODPROD AND CODLOCAL = :CODLOCAL";
 
                         using (var cmdStock = new OracleCommand(stockQuery, conn))
@@ -255,36 +258,48 @@ namespace InventoryManagement.Repositories
 
                             cmdStock.Parameters.Add(new OracleParameter(":CODPROD", codProd));
                             cmdStock.Parameters.Add(new OracleParameter(":CODLOCAL", codLocal));
-                            cmdStock.ExecuteNonQuery();
+                            affectedRows += cmdStock.ExecuteNonQuery();
                         }
 
-                        /*string productQuery = @"DELETE FROM PRODUTO WHERE CODPROD = :CODPROD";
-
-                        using (var cmdProduct = new OracleCommand(productQuery, conn))
+                        if (GetConstraint(codProd, conn, transaction) == 0)
                         {
-                            cmdProduct.Transaction = transaction;
-                            cmdProduct.BindByName = true;
-
-                            cmdProduct.Parameters.Add(new OracleParameter(":CODPROD", codProd));
-                            affectedRows = cmdProduct.ExecuteNonQuery();
-
-                            if (affectedRows == 0)
+                            string productQuery = @"DELETE FROM PRODUTO WHERE CODPROD = :CODPROD";
+                            using (var cmdProduct = new OracleCommand(productQuery, conn))
                             {
-                                transaction.Rollback();
-                                return affectedRows;
+                                cmdProduct.Transaction = transaction;
+                                cmdProduct.BindByName = true;
+                                cmdProduct.Parameters.Add(new OracleParameter(":CODPROD", codProd));
+                                affectedRows += cmdProduct.ExecuteNonQuery();
                             }
-                        }*/
+                        }
 
                         transaction.Commit();
                         return affectedRows;
                     }
 
-                    catch(OracleException ex) when (ex.Number == 2292)
+                    catch (Exception)
                     {
                         transaction.Rollback();
-                        return -2292;
+                        return 0;
                     }
                 }
+            }
+        }
+
+        public int GetConstraint(int codProd, OracleConnection conn, OracleTransaction transaction)
+        {
+            const string query = @"SELECT
+                                    (CASE WHEN EXISTS (SELECT 1 FROM FORNECEDOR WHERE CODPROD = :CODPROD) THEN 1 ELSE 0 END) +
+                                    (CASE WHEN EXISTS (SELECT 1 FROM ESTOQUE WHERE CODPROD = :CODPROD) THEN 1 ELSE 0 END)
+                                  FROM DUAL";
+
+            using (var cmd = new OracleCommand(query, conn))
+            {
+                cmd.Transaction = transaction;
+                cmd.BindByName = true;
+                cmd.Parameters.Add(new OracleParameter(":CODPROD", codProd));
+
+                return Convert.ToInt32(cmd.ExecuteScalar());
             }
         }
 
@@ -367,8 +382,6 @@ namespace InventoryManagement.Repositories
             }
             return product;
         }
-
-
 
         public IList<Volume> GetVolume()
         {
@@ -571,6 +584,7 @@ namespace InventoryManagement.Repositories
                 }
             }
         }
+
 
     }
 }
