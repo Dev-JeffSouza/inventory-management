@@ -4,6 +4,7 @@ using InventoryManagement.Web.Mappings;
 using InventoryManagement.Web.Models.User;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Security.Claims;
@@ -47,7 +48,7 @@ namespace InventoryManagement.Web.Controllers
             var claims = new List<Claim>
             {
                 new(ClaimTypes.NameIdentifier, model.Login), 
-                new(ClaimTypes.Role, result.Role!),
+                new(ClaimTypes.Role, result.Role!.ToLower()),
                 new("Id", result.codUsu.ToString()!)
             };
 
@@ -75,6 +76,8 @@ namespace InventoryManagement.Web.Controllers
         }
 
         [Route("create")]
+        [Authorize(Roles = "administrador")]
+
         public IActionResult Create()
         {
             LoadSelects();
@@ -83,6 +86,8 @@ namespace InventoryManagement.Web.Controllers
 
         [Route("create")]
         [HttpPost]
+        [Authorize(Roles = "administrador")]
+
         public IActionResult Create(CreateViewModel model)
         {
             if (!ModelState.IsValid)
@@ -103,6 +108,8 @@ namespace InventoryManagement.Web.Controllers
         }
 
         [Route("list")]
+        [Authorize(Roles = "administrador")]
+
         public IActionResult List()
         {
             var users = _userService.List();
@@ -110,6 +117,8 @@ namespace InventoryManagement.Web.Controllers
         }
 
         [Route("edit/{codUsu}")]
+        [Authorize(Roles = "administrador")]
+
         public IActionResult Edit(int codUsu)
         {
             var user = _userService.GetById(codUsu);
@@ -126,6 +135,8 @@ namespace InventoryManagement.Web.Controllers
 
         [Route("edit/{codUsu}")]
         [HttpPost]
+        [Authorize(Roles = "administrador")]
+
         public IActionResult Edit(EditViewModel model)
         {
             if (!ModelState.IsValid)
@@ -144,6 +155,9 @@ namespace InventoryManagement.Web.Controllers
         }
 
         [Route("delete/{codUsu}")]
+        [HttpPost]
+        [Authorize(Roles = "administrador")]
+
         public IActionResult Delete(int codUsu)
         {   
             var currentUserId = int.Parse(User.FindFirst("Id")!.Value ?? "0");
