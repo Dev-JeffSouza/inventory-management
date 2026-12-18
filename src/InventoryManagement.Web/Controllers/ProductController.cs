@@ -64,7 +64,7 @@ namespace InventoryManagement.Web.Controllers
 
             if (product == null)
             {
-                ViewData["Erro"] = "Não foi possível encontrar o produto.";
+                TempData["Erro"] = "Não foi possível encontrar o produto.";
                 return RedirectToAction("List", "Product");
             }
 

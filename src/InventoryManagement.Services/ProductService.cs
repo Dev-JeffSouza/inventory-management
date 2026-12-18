@@ -42,6 +42,8 @@ namespace InventoryManagement.Services
         {
             var result = new CreateProductResult();
 
+            //Implemnetar depois // ArgumentNullException.ThrowIfNull(request, nameof(request));
+
             var locActive = _productRepository.GetLocation(request.CodLocal);
             bool isActive = locActive.Any(l => l.Active == "S");
 

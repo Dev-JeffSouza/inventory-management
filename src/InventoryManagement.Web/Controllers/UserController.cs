@@ -149,7 +149,7 @@ namespace InventoryManagement.Web.Controllers
             if (!result.Sucess)
             {
                 TempData["Erro"] = result.ErroMenssage;
-                return RedirectToAction("Edit", new { codUsu = model.CodUsu });
+                return RedirectToAction("Edit", new { model.CodUsu });
             }
             return RedirectToAction("List", "User");
         }

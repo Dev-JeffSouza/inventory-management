@@ -30,6 +30,8 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<ILocationService, LocationService>();
 builder.Services.AddScoped<IPartnerService, PartnerService>();
+builder.Services.AddScoped<ITransferService, TransferService>();
+
 //Hash de senha para o UserService
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
@@ -38,7 +40,7 @@ builder.Services.AddScoped<IUserRepository, UserRepository>(u => new UserReposit
 builder.Services.AddScoped<IProductRepository, ProductRepository>(p => new ProductRepository(connectionString!));
 builder.Services.AddScoped<ILocationRepository, LocationRepository>(l => new LocationRepository(connectionString!));
 builder.Services.AddScoped<IPartnerRepository, PartnerRepository>(p => new PartnerRepository(connectionString!));
-
+builder.Services.AddScoped<ITransferRepository, TransferRepository>(t => new TransferRepository(connectionString!));
 var app = builder.Build();
 
 app.UseExceptionHandler("/Error/Index");
