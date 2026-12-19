@@ -1,0 +1,24 @@
+﻿@model IList<InventoryManagement.Web.Models.TransferCard.TransferCardViewModel>
+
+@if (Model != null && Model.Count > 0)
+{
+    <div class="transfers-grid">
+        @foreach (var transfer in Model)
+        {
+            <div class="transfer-cards">
+                <p><strong>Transferência:</strong> Nº @transfer.CodTransf</p>
+                <p><strong>Produto:</strong> @transfer.Description</p>
+                <p><strong>Origem → Destino:</strong> @transfer.Origin → @transfer.Destination</p>
+                <p><strong>Quantidade:</strong> @transfer.Quantity @transfer.Volume</p>
+                <p><strong>Data:</strong> @transfer.DhMov</p>
+                <p><strong>Status:</strong> @transfer.Status</p>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="no-transfers">
+        <p>Nenhuma transferência encontrada.</p>
+    </div>
+}

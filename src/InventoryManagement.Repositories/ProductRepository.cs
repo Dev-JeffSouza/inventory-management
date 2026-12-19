@@ -290,7 +290,8 @@ namespace InventoryManagement.Repositories
         {
             const string query = @"SELECT
                                     (CASE WHEN EXISTS (SELECT 1 FROM FORNECEDOR WHERE CODPROD = :CODPROD) THEN 1 ELSE 0 END) +
-                                    (CASE WHEN EXISTS (SELECT 1 FROM ESTOQUE WHERE CODPROD = :CODPROD) THEN 1 ELSE 0 END)
+                                    (CASE WHEN EXISTS (SELECT 1 FROM ESTOQUE WHERE CODPROD = :CODPROD) THEN 1 ELSE 0 END) +
+                                    (CASE WHEN EXISTS (SELECT 1 FROM TRANSFERENCIAS WHERE CODPROD = :CODPROD) THEN 1 ELSE 0 END)
                                   FROM DUAL";
 
             using (var cmd = new OracleCommand(query, conn))

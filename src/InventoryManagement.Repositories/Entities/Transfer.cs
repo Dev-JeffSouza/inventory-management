@@ -3,7 +3,7 @@ namespace InventoryManagement.Repositories.Entities
 {
     public class Transfer
     {
-        public int CodTranf { get; set; }
+        public int CodTransf { get; set; }
 
         public required int CodProd { get; set; }
 
@@ -22,6 +22,15 @@ namespace InventoryManagement.Repositories.Entities
         public required DateTime DhMov { get; set; }
 
         public DateTime? DhConclusion { get; set; }
+
+
+        public Product? Product { get; set; }
+
+        public User? User { get; set; }
+
+        public Location? OrigLocation { get; set; }
+
+        public Location? DestLocation { get; set; }
 
     }
 }

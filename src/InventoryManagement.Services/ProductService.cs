@@ -104,7 +104,7 @@ namespace InventoryManagement.Services
 
             if (affectedRows == 0)
             {
-                result.ErroMenssage = "Não foi possível concluir a exclusão do produto";
+                result.ErroMenssage = "Erro ao excluir do produto.";
                 return result;
             }
 

@@ -1,0 +1,62 @@
+﻿@using InventoryManagement.Web.Models.Panel
+
+@{
+    ViewData["Title"] = "Transferências";
+    ViewData["Panel"] = Panel.Transfers;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/components/transfer.css" />
+}
+
+<div class="container-transfers">
+    <span>Transferências</span>
+
+    <div class="new-transfers">
+        <form>
+            <div class="field">
+                <label for="slc-product">Produto</label>
+                <select id="slc-product" class="form-select">
+                    <option value="" disabled selected hidden="hidden">Selecione</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="slc-locorig">Local de Origem</label>
+                <select id="slc-locorig" class="form-select">
+                    <option value="" disabled selected hidden="hidden">Selecione</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="slc-locodest">Local de Destino</label>
+                <select id="slc-locodest" class="form-select">
+                    <option value="" disabled selected hidden="hidden">Selecione</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="txt-quantity">Quantidade</label>
+                <input type="number" id="txt-quantity">
+            </div>
+
+            <div class="field">
+                <label for="txt-und">Medida</label>
+                <input type="text" id="txt-und">
+            </div>
+
+            <div class="field">
+                <button type="submit">Transferir</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="old-transfers">
+        <div class="badge">
+            <span><strong>Transferências Anteriores</strong></span>
+            <span><strong>Total:</strong> 0</span>
+        </div>
+
+        <vc:transfer-card limit="50" />
+    </div>
+</div>

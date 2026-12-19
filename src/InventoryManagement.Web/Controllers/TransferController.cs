@@ -1,8 +1,12 @@
 ﻿using InventoryManagement.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace InventoryManagement.Web.Controllers
 {
+    [Route("transfer")]
+    [Authorize]
+
     public class TransferController : Controller
     {
         private readonly ITransferService _transferService;
@@ -12,7 +16,7 @@ namespace InventoryManagement.Web.Controllers
             _transferService = transferService;
         }
 
-        public IActionResult Index()
+        public IActionResult Create()
         {
             return View();
         }
