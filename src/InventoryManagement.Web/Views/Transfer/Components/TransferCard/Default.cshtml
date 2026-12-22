@@ -1,5 +1,10 @@
 ﻿@model IList<InventoryManagement.Web.Models.TransferCard.TransferCardViewModel>
 
+<div class="badge">
+    <span><strong>Transferências Anteriores</strong></span>
+    <span><strong>Total:</strong> @(Model?.Count ?? 0)</span>
+</div>
+
 @if (Model != null && Model.Count > 0)
 {
     <div class="transfers-grid">

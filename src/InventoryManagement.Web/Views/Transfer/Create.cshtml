@@ -1,62 +1,79 @@
-﻿@using InventoryManagement.Web.Models.Panel
+﻿@using InventoryManagement.Services.Models.Product
+@using InventoryManagement.Web.Models.Panel
+@model InventoryManagement.Web.Models.Transfer.CreateViewModel
 
 @{
     ViewData["Title"] = "Transferências";
     ViewData["Panel"] = Panel.Transfers;
+
+    var products = ViewBag.Products as List<ProductResult> ?? [];
 }
 
 @section Styles {
     <link rel="stylesheet" href="~/css/components/transfer.css" />
+    <link rel="stylesheet" href="~/css/validate-forms.css" />
 }
 
 <div class="container-transfers">
     <span>Transferências</span>
 
     <div class="new-transfers">
-        <form>
-            <div class="field">
+        <form class="validate-forms" novalidate asp-controller="Transfer" asp-action="Create">
+             <div class="field">
                 <label for="slc-product">Produto</label>
-                <select id="slc-product" class="form-select">
+                <select id="slc-product" class="form-select" required asp-for="CodProd">
                     <option value="" disabled selected hidden="hidden">Selecione</option>
+
+                    @foreach (var product in products)
+                    {
+                        <option value="@product.CodProd" data-vol="@product.DescrVol">@product.Description</option>
+                    }
+
                 </select>
             </div>
 
             <div class="field">
                 <label for="slc-locorig">Local de Origem</label>
-                <select id="slc-locorig" class="form-select">
+                <select id="slc-locorig" class="form-select" required asp-items="ViewBag.Locations" asp-for="CodLocOrig">
                     <option value="" disabled selected hidden="hidden">Selecione</option>
                 </select>
             </div>
 
             <div class="field">
                 <label for="slc-locodest">Local de Destino</label>
-                <select id="slc-locodest" class="form-select">
+                <select id="slc-locodest" class="form-select" required asp-items="ViewBag.Locations" asp-for="CodLocDest">
                     <option value="" disabled selected hidden="hidden">Selecione</option>
                 </select>
             </div>
 
             <div class="field">
                 <label for="txt-quantity">Quantidade</label>
-                <input type="number" id="txt-quantity">
+                <input type="number" id="txt-quantity" required asp-for="Quantity">
             </div>
 
             <div class="field">
                 <label for="txt-und">Medida</label>
-                <input type="text" id="txt-und">
+                <input type="text" id="txt-und" readonly>
             </div>
 
             <div class="field">
+                <label for="txt-obs">Observação</label>
+                <input type="text" id="txt-obs" asp-for="Observation">
+            </div>
+
+            <div class="btn-transfer">
                 <button type="submit">Transferir</button>
             </div>
         </form>
     </div>
 
     <div class="old-transfers">
-        <div class="badge">
-            <span><strong>Transferências Anteriores</strong></span>
-            <span><strong>Total:</strong> 0</span>
-        </div>
-
-        <vc:transfer-card limit="50" />
+        <!--View Component-->
+        <vc:transfer-card />
     </div>
 </div>
+
+@section Scripts{
+    <script src="~/js/validate-forms.js"></script>
+    <script src="~/js/pages/transfer.js"></script>
+}

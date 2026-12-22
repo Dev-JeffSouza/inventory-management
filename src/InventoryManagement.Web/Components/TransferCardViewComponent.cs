@@ -13,9 +13,9 @@ namespace InventoryManagement.Web.Components
             _transferService = transferService;
         }
 
-        public async Task<IViewComponentResult> InvokeAsync(int limit)
+        public async Task<IViewComponentResult> InvokeAsync()
         {   
-            var transfers = await _transferService.GetTransfersAsync(limit);
+            var transfers = await _transferService.GetTransfersAsync();
             return View(transfers.Select(t => t.MapToViewModel()).ToList());
         }
     }

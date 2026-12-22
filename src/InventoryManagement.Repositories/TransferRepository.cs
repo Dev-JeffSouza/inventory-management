@@ -1,14 +1,19 @@
 ﻿
 using InventoryManagement.Repositories.Entities;
 using Oracle.ManagedDataAccess.Client;
-using System.Data;
 
 namespace InventoryManagement.Repositories
 {
 
     public interface ITransferRepository
     {
-        Task<IList<Transfer>> GetTransfersAsync(int limit);
+        int Create(Transfer transfer);
+
+        Task<IList<Transfer>> GetTransfersAsync();
+
+        int GetById(int codlocal);
+
+        Stock? VerifyStock(int codlocal, int codProd);
     }
 
     public class TransferRepository : BaseRepository, ITransferRepository
@@ -18,7 +23,55 @@ namespace InventoryManagement.Repositories
 
         }
 
-        public async Task<IList<Transfer>> GetTransfersAsync(int limit)
+        public int Create(Transfer transfer)
+        {
+            throw new NotImplementedException();
+        }
+
+        public int GetById(int codlocal)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Stock? VerifyStock(int codlocal, int codProd)
+        {
+            Stock? stock = null;
+
+            using(var conn = new OracleConnection(connectionString))
+            {
+                conn.Open();
+
+                string query = @"SELECT CODPROD, CODLOCAL, QUANTIDADE, ESTMIN, ESTMAX, ATIVO
+                                FROM ESTOQUE
+                                WHERE CODPROD = :CODPROD AND CODLOCAL = :CODLOCAL";
+
+                using(var cmd = new OracleCommand(query, conn))
+                {
+                    cmd.BindByName = true;
+                    cmd.Parameters.Add(new OracleParameter(":CODLOCAL", codlocal));
+                    cmd.Parameters.Add(new OracleParameter(":CODPROD", codProd));
+                    
+                    using(var reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            stock = new Stock
+                            {
+                                Codprod = Convert.ToInt32(reader["CODPROD"]),
+                                Codlocal = Convert.ToInt32(reader["CODLOCAL"]),
+                                Quantity = Convert.ToDecimal(reader["QUANTIDADE"]),
+                                StockMin = Convert.ToDecimal(reader["ESTMIN"]),
+                                StockMax = Convert.ToDecimal(reader["ESTMAX"]),
+                                Active = reader["ATIVO"].ToString()
+                            };
+                        }
+                    }
+                }
+            }
+            return stock;
+        }
+
+        public async Task<IList<Transfer>> GetTransfersAsync()
         {
             using (var conn = new OracleConnection(connectionString))
             {
@@ -44,13 +97,11 @@ namespace InventoryManagement.Repositories
                                     ON LD.CODLOCAL = T.CODLOCAL_DEST
 
                                 ORDER BY T.DHMOV DESC
-                                FETCH FIRST :LIMIT ROWS ONLY";
+                                FETCH FIRST 100 ROWS ONLY";
 
                 using (var cmd = new OracleCommand(query, conn))
                 {
                     cmd.BindByName = true;
-                    cmd.Parameters.Add(new OracleParameter(":LIMIT", limit));
-
                     using (var reader = await cmd.ExecuteReaderAsync())
                     {
                         var transferList = new List<Transfer>();
@@ -126,5 +177,7 @@ namespace InventoryManagement.Repositories
                 }
             }
         }
+
+       
     }
 }

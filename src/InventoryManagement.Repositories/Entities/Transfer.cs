@@ -23,7 +23,6 @@ namespace InventoryManagement.Repositories.Entities
 
         public DateTime? DhConclusion { get; set; }
 
-
         public Product? Product { get; set; }
 
         public User? User { get; set; }

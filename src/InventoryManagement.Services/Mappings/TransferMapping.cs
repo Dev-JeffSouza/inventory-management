@@ -26,5 +26,21 @@ namespace InventoryManagement.Services.Mappings
                 DhMov = transfer.DhMov
             };
         }
+
+        public static Transfer MapToTransfer(this CreateTransferRequest request)
+        {
+            return new Transfer
+            {
+                CodProd = request.CodProd,
+                CodLocOrig = request.CodLocOrig,
+                CodLocDest = request.CodLocDest,
+                Quantity = request.Quantity,
+                Status = request.Status,
+                Observation = request.Observation,
+                CodUsu = request.CodUsu,
+                DhMov = request.DhMov,
+                DhConclusion = request.DhConclusion
+            };
+        }
     }
 }
