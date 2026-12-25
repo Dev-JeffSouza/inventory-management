@@ -32,7 +32,7 @@ namespace InventoryManagement.Services
                 request.CodLocDest <= 0 ||
                 request.CodUsu <= 0)
             {
-                result.ErroMenssage = "Campos obrigatórios não preenchidos.";
+                result.ErroMenssage = "Campos obrigatórios não preenchidos corretamente.";
                 return result;
             }
 
@@ -62,7 +62,7 @@ namespace InventoryManagement.Services
                 return result;
             }
 
-            if(stock.Quantity == 0 || request.Quantity > stock.Quantity)
+            if(stock.Quantity == 0 || stock.Quantity < request.Quantity)
             {
                 result.ErroMenssage = "Não há Saldo suficiente no Local de Origem para Transferência pro local de Destino.";
                 return result;
@@ -82,12 +82,17 @@ namespace InventoryManagement.Services
                 return result;
             }
 
-            var transfer = _transferRepository.Create(request.MapToTransfer());
+            var resulttransfer = _transferRepository.Create(request.MapToTransfer());
+
+            if(resulttransfer == 0)
+            {
+                result.ErroMenssage = "Erro ao realizar a transferência entre Locais de Estoque.";
+                return result;
+            }
 
             result.Sucess = true;
             return result;
 
-            //PAREI AQUI
         }
 
         public async Task<IList<TransferResult>> GetTransfersAsync()

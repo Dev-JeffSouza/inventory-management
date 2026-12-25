@@ -36,6 +36,7 @@
         <script src="~/js/components/modal.js"></script>
 
         @await RenderSectionAsync("Scripts", required: false)
-        @await Component.InvokeAsync("ModalErro")
+        <!--View Component-->
+        <vc:modal-erro/>
     </body>
 </html>

@@ -487,7 +487,7 @@ namespace InventoryManagement.Repositories
                 conn.Open();
 
                 string query = @"
-                                SELECT 
+                                SELECT DISTINCT
                                     PRO.CODPROD, 
                                     PRO.DESCRPROD, 
                                     PRO.CODVOL, 

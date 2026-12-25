@@ -1,6 +1,9 @@
 ﻿
+using Dapper;
 using InventoryManagement.Repositories.Entities;
 using Oracle.ManagedDataAccess.Client;
+using System.Data;
+using System.Net.NetworkInformation;
 
 namespace InventoryManagement.Repositories
 {
@@ -10,8 +13,6 @@ namespace InventoryManagement.Repositories
         int Create(Transfer transfer);
 
         Task<IList<Transfer>> GetTransfersAsync();
-
-        int GetById(int codlocal);
 
         Stock? VerifyStock(int codlocal, int codProd);
     }
@@ -25,19 +26,38 @@ namespace InventoryManagement.Repositories
 
         public int Create(Transfer transfer)
         {
-            throw new NotImplementedException();
-        }
+            int result;
 
-        public int GetById(int codlocal)
-        {
-            throw new NotImplementedException();
+            using (var conn = new OracleConnection(connectionString))
+            {
+                var parameters = new DynamicParameters();
+
+                parameters.Add("P_CODPROD", transfer.CodProd, DbType.Int32, ParameterDirection.Input);
+                parameters.Add("P_CODLOCAL_ORIG", transfer.CodLocOrig, DbType.Int32, ParameterDirection.Input);
+                parameters.Add("P_CODLOCAL_DEST", transfer.CodLocDest, DbType.Int32, ParameterDirection.Input);
+                parameters.Add("P_QUANTIDADE", transfer.Quantity, DbType.Decimal, ParameterDirection.Input);
+                parameters.Add("P_STATUS", transfer.Status, DbType.String, ParameterDirection.Input);
+                parameters.Add("P_OBSERVACAO", transfer.Observation, DbType.String, ParameterDirection.Input);
+                parameters.Add("P_CODUSU", transfer.CodUsu, DbType.Int32, ParameterDirection.Input);
+                parameters.Add("P_DHMOV", transfer.DhMov, DbType.DateTime, ParameterDirection.Input);
+                parameters.Add("P_DHCONCLUSAO", transfer.DhConclusion, DbType.DateTime, ParameterDirection.Input);
+                parameters.Add("P_RESULT", dbType: DbType.Int32, direction: ParameterDirection.Output);
+
+                conn.Execute(
+                    sql: "STP_MOV_ESTOQUE",
+                    param: parameters,
+                    commandType: CommandType.StoredProcedure
+                );
+                result = parameters.Get<int>("P_RESULT");
+            }
+            return result;
         }
 
         public Stock? VerifyStock(int codlocal, int codProd)
         {
             Stock? stock = null;
 
-            using(var conn = new OracleConnection(connectionString))
+            using (var conn = new OracleConnection(connectionString))
             {
                 conn.Open();
 
@@ -45,13 +65,13 @@ namespace InventoryManagement.Repositories
                                 FROM ESTOQUE
                                 WHERE CODPROD = :CODPROD AND CODLOCAL = :CODLOCAL";
 
-                using(var cmd = new OracleCommand(query, conn))
+                using (var cmd = new OracleCommand(query, conn))
                 {
                     cmd.BindByName = true;
                     cmd.Parameters.Add(new OracleParameter(":CODLOCAL", codlocal));
                     cmd.Parameters.Add(new OracleParameter(":CODPROD", codProd));
-                    
-                    using(var reader = cmd.ExecuteReader())
+
+                    using (var reader = cmd.ExecuteReader())
                     {
                         if (reader.Read())
                         {
@@ -178,6 +198,6 @@ namespace InventoryManagement.Repositories
             }
         }
 
-       
+
     }
 }
