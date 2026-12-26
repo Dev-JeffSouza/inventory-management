@@ -1,10 +1,13 @@
 ﻿
 
+using System.ComponentModel.DataAnnotations;
+
 namespace InventoryManagement.Web.Models.Product
 {
     public class ListViewModel
     {
         public int CodProd { get; set; }
+
         public required string Description { get; set; }
 
         public int CodVol { get; set; }
@@ -19,7 +22,7 @@ namespace InventoryManagement.Web.Models.Product
 
         public required string Local { get; set; }
 
-        public int CodSuplier { get; set; }
+        public int CodParc { get; set; }
 
         public required string Supplier { get; set; }
 

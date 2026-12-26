@@ -41,7 +41,7 @@ namespace InventoryManagement.Web.Controllers
 
             if (!result.Sucess)
             {
-                ModelState.AddModelError(string.Empty, result.ErroMenssage!);
+                ModelState.AddModelError(string.Empty, result.ErrorMessage!);
                 return View(model);
             }
 
@@ -100,7 +100,7 @@ namespace InventoryManagement.Web.Controllers
 
             if (!result.Sucess)
             {
-                ViewData["Erro"] = result.ErroMenssage;
+                ViewData["Erro"] = result.ErrorMessage;
                 LoadSelects();
                 return View(model);
             }
@@ -148,7 +148,7 @@ namespace InventoryManagement.Web.Controllers
 
             if (!result.Sucess)
             {
-                TempData["Erro"] = result.ErroMenssage;
+                TempData["Erro"] = result.ErrorMessage;
                 return RedirectToAction("Edit", new { model.CodUsu });
             }
             return RedirectToAction("List", "User");
@@ -165,7 +165,7 @@ namespace InventoryManagement.Web.Controllers
 
             if (!result.Sucess)
             {
-                TempData["Erro"] = result.ErroMenssage;
+                TempData["Erro"] = result.ErrorMessage;
                 return RedirectToAction("Edit", new { codUsu });
             }
 

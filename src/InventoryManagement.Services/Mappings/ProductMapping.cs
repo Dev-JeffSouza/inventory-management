@@ -73,6 +73,7 @@ namespace InventoryManagement.Services.Mappings
             };
         }
 
+        //Refatorar
         public static IList<ProductResult> MapToListProductResult(this IEnumerable<Product> products)
         {
             return (from model in products
@@ -95,7 +96,7 @@ namespace InventoryManagement.Services.Mappings
                         CodLocal = stock.Codlocal,
                         Local = stock.Location!.Description,
                         Supplier = supplier.Partner!.NameParc,
-                        CodSuplier = supplier.CodParc,
+                        CodParc = supplier.CodParc,
                         Mark = model.Mark,
                         Price = model.Price,
                         DhCad = model.DhCad,
@@ -116,12 +117,24 @@ namespace InventoryManagement.Services.Mappings
                 Active = model.Active.ToUpper(),
                 DhCad = DateTime.Now, 
 
+                Stock = new List<Stock>
+                {
+                    new Stock
+                    {
+                        Codprod = model.CodProd,
+                        Codlocal = model.CodLocal,
+                        Quantity = model.Quantity,
+                        StockMin = model.StockMin,
+                        StockMax = model.StockMax,
+                        Active = "S"
+                    }   
+                },
+
                 Supplier = new List<Supplier>
                 {
                     new Supplier
-
                     {   CodProd = model.CodProd,
-                        CodParc = model.CodSupplier,
+                        CodParc = model.CodParc,
                         Cost = model.Cost
                     }
                 }
@@ -138,7 +151,7 @@ namespace InventoryManagement.Services.Mappings
                 DescrVol = product.Volume?.DescrVol,
                 CodVol = product.Codvol,
                 CodLocal = product.Stock!.FirstOrDefault()!.Codlocal,
-                CodSuplier = product.Supplier!.FirstOrDefault()!.CodParc,
+                CodParc = product.Supplier!.FirstOrDefault()!.CodParc,
                 Local = product.Stock?.FirstOrDefault()?.Location?.Description,
                 DhCad = product.DhCad,
                 Mark = product.Mark,

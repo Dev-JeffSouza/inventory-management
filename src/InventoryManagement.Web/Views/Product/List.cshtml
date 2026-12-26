@@ -44,12 +44,12 @@
                         <td>@product.CodProd</td>
                         <td>@product.Description</td>
                         <td>@product.DescrVol</td>
-                        <td>@product.Cost</td>
-                        <td>@product.Quantity</td>
+                        <td>@product.Cost.ToString("C2")</td>
+                        <td>@product.Quantity.ToString("N2")</td>
                         <td>@product.Local</td>
                         <td>@product.Supplier</td>
                         <td>@product.Mark</td>
-                        <td>@product.Price</td>
+                        <td>@product.Price.ToString("C2")</td>
                         <td>@product.DhCad</td>
                         <td>@product.DhAlter</td>
                         <td>@product.Active</td>
@@ -58,8 +58,8 @@
                                asp-controller="Product"
                                asp-action="Edit"
                                asp-route-id="@product.CodProd"
-                               asp-route-idloc="@product.CodLocal"
-                               asp-route-idsup="@product.CodSuplier">
+                               asp-route-codLocal="@product.CodLocal"
+                               asp-route-codParc="@product.CodParc">
                                 Editar
                             </a>
                         </td>

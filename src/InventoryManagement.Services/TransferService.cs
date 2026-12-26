@@ -32,19 +32,19 @@ namespace InventoryManagement.Services
                 request.CodLocDest <= 0 ||
                 request.CodUsu <= 0)
             {
-                result.ErroMenssage = "Campos obrigatórios não preenchidos corretamente.";
+                result.ErrorMessage = "Campos obrigatórios não preenchidos corretamente.";
                 return result;
             }
 
             if (request.Quantity <= 0)
             {
-                result.ErroMenssage = "Não é possível transferir saldo zero ou negativo entre locais.";
+                result.ErrorMessage = "Não é possível transferir saldo zero ou negativo entre locais.";
                 return result;
             }
 
             if (request.CodLocOrig == request.CodLocDest)
             {
-                result.ErroMenssage = "Local de origem e destino devem ser diferentes.";
+                result.ErrorMessage = "Local de origem e destino devem ser diferentes.";
                 return result;
             }
 
@@ -52,19 +52,19 @@ namespace InventoryManagement.Services
 
             if(stock == null)
             {
-                result.ErroMenssage = "Não há registro de vínculo atual com o Local de origem indicado na transferência para este produto.";
+                result.ErrorMessage = "Não há registro de vínculo atual com o Local de origem indicado na transferência para este produto.";
                 return result;
             }
 
             if(stock.Active == "N")
             {
-                result.ErroMenssage = "Não é ´possível movimentar Saldo de Estoque Inativo.";
+                result.ErrorMessage = "Não é ´possível movimentar Saldo de Estoque Inativo.";
                 return result;
             }
 
             if(stock.Quantity == 0 || stock.Quantity < request.Quantity)
             {
-                result.ErroMenssage = "Não há Saldo suficiente no Local de Origem para Transferência pro local de Destino.";
+                result.ErrorMessage = "Não há Saldo suficiente no Local de Origem para Transferência pro local de Destino.";
                 return result;
             }
 
@@ -72,13 +72,13 @@ namespace InventoryManagement.Services
 
             if(locDest == null)
             {
-                result.ErroMenssage = "Erro ao obter Local de Destino.";
+                result.ErrorMessage = "Erro ao obter Local de Destino.";
                 return result;
             }
 
             if(locDest.Active == "N")
             {
-                result.ErroMenssage = "Não foi possível realizar a transferência. O Local de Destino indicado está inativo.";
+                result.ErrorMessage = "Não foi possível realizar a transferência. O Local de Destino indicado está inativo.";
                 return result;
             }
 
@@ -86,7 +86,7 @@ namespace InventoryManagement.Services
 
             if(resulttransfer == 0)
             {
-                result.ErroMenssage = "Erro ao realizar a transferência entre Locais de Estoque.";
+                result.ErrorMessage = "Erro ao realizar a transferência entre Locais de Estoque.";
                 return result;
             }
 

@@ -10,15 +10,15 @@ namespace InventoryManagement.Web.Mappings
             return new CreateProductRequest
             {
                 Description = model.Description!,
-                Codvol = model.Codvol,
+                Codvol = (int)model.Codvol!,
                 Mark = model.Mark!,
-                Price = model.Price,
-                CodParc = model.CodParc,
-                Cost = model.Cost,
-                Quantity = model.Quantity,
-                CodLocal = model.CodLocal,
-                StockMin = model.StockMin,
-                StockMax = model.StockMax
+                Price = (int)model.Price!,
+                CodParc = (int)model.CodParc!,
+                Cost = (decimal)model.Cost!,
+                Quantity = (decimal)model.Quantity!,
+                CodLocal = (int)model.CodLocal!,
+                StockMin = (decimal)model.StockMin!,
+                StockMax = (decimal)model.StockMax!
             };
         }
 
@@ -34,7 +34,7 @@ namespace InventoryManagement.Web.Mappings
                 Quantity = model.Quantity,
                 CodLocal = model.CodLocal,
                 Local = model.Local!,
-                CodSuplier = model.CodSuplier,
+                CodParc = model.CodParc,
                 Supplier = model.Supplier!,
                 Mark = model.Mark!,
                 Price = model.Price,
@@ -50,11 +50,15 @@ namespace InventoryManagement.Web.Mappings
             {
                 CodProd = model.CodProd,
                 Description = model.Description,
-                CodVol = model.CodVol,
-                Cost = model.Cost,
-                CodSupplier = model.CodSupplier,
+                CodVol = (int)model.CodVol!,
+                Cost = (decimal)model.Cost!,
+                CodParc = (int)model.CodParc!,
+                CodLocal = (int)model.CodLocal!,
+                Quantity = (int)model.Quantity!,
+                StockMin = (decimal)model.StockMin!,
+                StockMax = (decimal)model.StockMax!,
                 Mark = model.Mark,
-                Price = model.Price,
+                Price = (decimal)model.Price!,
                 Active = model.Active
             };
         }
@@ -66,7 +70,7 @@ namespace InventoryManagement.Web.Mappings
                 CodProd = model.CodProd,
                 Description = model.Description,
                 CodVol = model.CodVol,
-                CodSupplier = model.CodSuplier,
+                CodParc = model.CodParc,
                 CodLocal = model.CodLocal,
                 Cost = model.Cost,
                 Quantity = model.Quantity,
@@ -84,7 +88,7 @@ namespace InventoryManagement.Web.Mappings
             {
                 CodVol = model?.CodVol,
                 CodLocal = model?.CodLocal,
-                CodSupplier = model?.CodSupplier,
+                CodSupplier = model?.CodParc,
                 Active = model?.Active
             };
         }

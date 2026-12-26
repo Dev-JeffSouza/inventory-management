@@ -38,7 +38,7 @@ namespace InventoryManagement.Services
 
             if (affectedRows == 0)
             {
-                result.ErroMenssage = "Não foi possível cadastrar o Parceiro. Tente novamente mais tarde.";
+                result.ErrorMessage = "Não foi possível cadastrar o Parceiro. Tente novamente mais tarde.";
                 return result;
             }
 
@@ -54,7 +54,7 @@ namespace InventoryManagement.Services
 
             if (exists == null)
             {
-                result.ErroMenssage = "Não foi possível localizar o Parceiro. Tente novamente mais tarde.";
+                result.ErrorMessage = "Não foi possível localizar o Parceiro. Tente novamente mais tarde.";
                 return result;
             }
 
@@ -62,7 +62,7 @@ namespace InventoryManagement.Services
 
             if (affectedRows == 0)
             {
-                result.ErroMenssage = "Não foi possível atualizar o Parceiro. Tente novamente mais tarde.";
+                result.ErrorMessage = "Não foi possível atualizar o Parceiro. Tente novamente mais tarde.";
                 return result;
             }
 
@@ -78,7 +78,7 @@ namespace InventoryManagement.Services
 
             if (exists == null)
             {
-                result.ErroMenssage = "Não foi possível localizar o Parceiro. Tente novamente mais tarde.";
+                result.ErrorMessage = "Não foi possível localizar o Parceiro. Tente novamente mais tarde.";
                 return result;
             }
 
@@ -86,7 +86,7 @@ namespace InventoryManagement.Services
 
             if (constr > 0)
             {
-                result.ErroMenssage = "Não é possível excluir este Parceiro porque ele possui vínculos de fornecimento com produtos.";
+                result.ErrorMessage = "Não é possível excluir este Parceiro porque ele possui vínculos de fornecimento com produtos.";
                 return result;
             }
 
@@ -94,7 +94,7 @@ namespace InventoryManagement.Services
 
             if (affectedRows == 0)
             {
-                result.ErroMenssage = "Não foi possível excluir o Parceiro. Tente novamente mais tarde.";
+                result.ErrorMessage = "Não foi possível excluir o Parceiro. Tente novamente mais tarde.";
                 return result;
             }
 

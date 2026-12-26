@@ -26,7 +26,7 @@ namespace InventoryManagement.Services.Models.Product
 
         public required string? Local { get; set; }
 
-        public int CodSuplier { get; set; }
+        public int CodParc { get; set; }
 
         public required string? Supplier { get; set; }
 

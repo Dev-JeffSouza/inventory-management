@@ -8,7 +8,6 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/pages/create-product.css" />
-    <link rel="stylesheet" href="~/css/validate-forms.css"/>
 }
 
 <div class="product-create-container">
@@ -19,6 +18,7 @@
         <div class="form-group">
             <label for="description">Descrição</label>
             <input type="text" id="description" required asp-for="Description" />
+            <span asp-validation-for="Description" class="text-danger"></span>
         </div>
 
         <div class="form-group">
@@ -26,16 +26,19 @@
             <select id="slc-volume" class="form-select" required asp-items="ViewBag.Volume" asp-for="Codvol">
                 <option value="" disabled selected hidden="">Selecione</option>
             </select>
+            <span asp-validation-for="Codvol" class="text-danger"></span>
         </div>
             
         <div class="form-group">
             <label for="mark">Marca</label>
             <input type="text" id="mark" required asp-for="Mark"/>
+            <span asp-validation-for="Mark" class="text-danger"></span>
         </div>
 
         <div class="form-group">
             <label for="price">Preço</label>
-            <input type="number" id="price" required asp-for="Price" />
+            <input type="text" id="price" required data-mask="decimal" inputmode="decimal" asp-for="Price" />
+            <span asp-validation-for="Price" class="text-danger"></span>
         </div>
 
         <div class="form-group">
@@ -43,16 +46,19 @@
             <select id="slc-supplier" class="form-select" required asp-items="ViewBag.Partner" asp-for="CodParc">
                 <option value="" disabled selected hidden="">Selecione</option>
             </select>
+            <span asp-validation-for="CodParc" class="text-danger"></span>
         </div>
 
         <div class="form-group">
             <label for="cost">Custo</label>
-            <input type="number" id="cost" required asp-for="Cost"/>
+            <input type="text" id="cost" required data-mask="decimal" inputmode="decimal" asp-for="Cost" />
+            <span asp-validation-for="Cost" class="text-danger"></span>
         </div>
 
         <div class="form-group">
             <label for="stock">Estoque</label>
-            <input type="number" id="stock" required asp-for="Quantity"/>
+            <input type="text" id="stock" required data-mask="decimal" inputmode="decimal" asp-for="Quantity" />
+            <span asp-validation-for="Quantity" class="text-danger"></span>
         </div>
 
         <div class="form-group">
@@ -60,16 +66,19 @@
             <select id="slc-stock-location" class="form-select" required asp-for="CodLocal" asp-items="ViewBag.Location">
                 <option value="" disabled selected hidden="">Selecione</option> 
             </select>
+            <span asp-validation-for="CodLocal" class="text-danger"></span>
         </div>
 
         <div class="form-group">
             <label for="stock-min">Estoque Mínimo</label>
-            <input type="number" id="stock-min" required asp-for="StockMin"/>
+            <input type="text" id="stock-min" required data-mask="decimal" inputmode="decimal" asp-for="StockMin" />
+            <span asp-validation-for="StockMin" class="text-danger"></span>
         </div>
 
         <div class="form-group">
             <label for="stock-max">Estoque Máximo</label>
-            <input type="number" id="stock-max" required asp-for="StockMax"/>
+            <input type="text" id="stock-max" required data-mask="decimal" inputmode="decimal" asp-for="StockMax" />
+            <span asp-validation-for="StockMax" class="text-danger"></span>
         </div>
 
         <div class="form-group">
@@ -78,7 +87,3 @@
 
     </form>
 </div>
-
-@section Scripts {
-    <script src="~/js/validate-forms.js"></script>
-}

@@ -39,25 +39,25 @@ namespace InventoryManagement.Services
 
             if (string.IsNullOrEmpty(request.UserName))
             {
-                result.ErroMenssage = "O nome do usuário é obrigatório.";
+                result.ErrorMessage = "O nome do usuário é obrigatório.";
                 return result;
             }
 
             if (string.IsNullOrEmpty(request.Email))
             {
-                result.ErroMenssage = "O e-mail do usuário é obrigatório.";
+                result.ErrorMessage = "O e-mail do usuário é obrigatório.";
                 return result;
             }
 
             if (string.IsNullOrEmpty(request.Password))
             {
-                result.ErroMenssage = "A senha do usuário é obrigatória.";
+                result.ErrorMessage = "A senha do usuário é obrigatória.";
                 return result;
             }
 
             if (string.IsNullOrEmpty(request.Login))
             {
-                result.ErroMenssage = "O login do usuário é obrigatório.";
+                result.ErrorMessage = "O login do usuário é obrigatório.";
                 return result;
             }
 
@@ -65,7 +65,7 @@ namespace InventoryManagement.Services
 
             if (existingUser != null)
             {
-                result.ErroMenssage = "O login já está em uso.";
+                result.ErrorMessage = "O login já está em uso.";
                 return result;
             }
 
@@ -76,7 +76,7 @@ namespace InventoryManagement.Services
 
             if (affectedRows == 0)
             {
-                result.ErroMenssage = "Ocorreu um erro ao criar o usuário.";
+                result.ErrorMessage = "Ocorreu um erro ao criar o usuário.";
                 return result;
             }
 
@@ -92,13 +92,13 @@ namespace InventoryManagement.Services
 
             if (user == null)
             {
-                result.ErroMenssage = "Usuário não encontrado.";
+                result.ErrorMessage = "Usuário não encontrado.";
                 return result;
             }
 
             if (string.IsNullOrWhiteSpace(request.Login))
             {
-                result.ErroMenssage = "O login do usuário é obrigatório.";
+                result.ErrorMessage = "O login do usuário é obrigatório.";
                 return result;
             }
 
@@ -106,25 +106,25 @@ namespace InventoryManagement.Services
 
             if (user != null && user.CodUsu != request.CodUsu)
             {
-                result.ErroMenssage = "O login já está em uso por outro usuário.";
+                result.ErrorMessage = "O login já está em uso por outro usuário.";
                 return result;
             }
 
             if (string.IsNullOrWhiteSpace(request.UserName))
             {
-                result.ErroMenssage = "O nome do usuário é obrigatório.";
+                result.ErrorMessage = "O nome do usuário é obrigatório.";
                 return result;
             }
 
             if (string.IsNullOrWhiteSpace(request.Email))
             {
-                result.ErroMenssage = "O e-mail do usuário é obrigatório.";
+                result.ErrorMessage = "O e-mail do usuário é obrigatório.";
                 return result;
             }
 
             if (string.IsNullOrWhiteSpace(request.Active))
             {
-                result.ErroMenssage = "O status do usuário é obrigatório.";
+                result.ErrorMessage = "O status do usuário é obrigatório.";
                 return result;
             }
 
@@ -139,7 +139,7 @@ namespace InventoryManagement.Services
 
             if (affectedRows == 0)
             {
-                result.ErroMenssage = "Ocorreu um erro ao atualizar o usuário.";
+                result.ErrorMessage = "Ocorreu um erro ao atualizar o usuário.";
                 return result;
             }
 
@@ -155,13 +155,13 @@ namespace InventoryManagement.Services
 
             if (user == null)
             {
-                result.ErroMenssage = "Usuário não encontrado.";
+                result.ErrorMessage = "Usuário não encontrado.";
                 return result;
             }
 
             if (user.CodUsu == currentUserId)
             {
-                result.ErroMenssage = "Você não pode excluir seu próprio Acesso!";
+                result.ErrorMessage = "Você não pode excluir seu próprio Acesso!";
                 return result;
             }
 
@@ -169,7 +169,7 @@ namespace InventoryManagement.Services
 
             if (affectedRows == 0)
             {
-                result.ErroMenssage = "Ocorreu um erro ao excluir o usuário.";
+                result.ErrorMessage = "Ocorreu um erro ao excluir o usuário.";
                 return result;
             }
 
@@ -189,13 +189,13 @@ namespace InventoryManagement.Services
 
             if (string.IsNullOrEmpty(Login))
             {
-                result.ErroMenssage = "O login é obrigatório.";
+                result.ErrorMessage = "O login é obrigatório.";
                 return result;
             }
 
             if (string.IsNullOrEmpty(Password))
             {
-                result.ErroMenssage = "A senha é obrigatória.";
+                result.ErrorMessage = "A senha é obrigatória.";
                 return result;
             }
 
@@ -203,13 +203,13 @@ namespace InventoryManagement.Services
 
             if (user == null)
             {
-                result.ErroMenssage = "Usuário ou senha inválidos.";
+                result.ErrorMessage = "Usuário ou senha inválidos.";
                 return result;
             }
 
             if (user.Active == "N")
             {
-                result.ErroMenssage = "Sua conta está inativa no momento. Solicite o desbloqueio junto à equipe de TI.";
+                result.ErrorMessage = "Sua conta está inativa no momento. Solicite o desbloqueio junto à equipe de TI.";
                 return result;
             }
 
@@ -217,7 +217,7 @@ namespace InventoryManagement.Services
 
             if (VerificationResult == PasswordVerificationResult.Failed)
             {
-                result.ErroMenssage = "Usuário ou senha inválidos.";
+                result.ErrorMessage = "Usuário ou senha inválidos.";
                 return result;
             }
 

@@ -46,7 +46,7 @@ namespace InventoryManagement.Web.Controllers
             if (!result.Sucess)
             {
                 LoadSelects();
-                ViewData["Erro"] = result.ErroMenssage;
+                ViewData["Erro"] = result.ErrorMessage;
                 return View(model);
             }
 

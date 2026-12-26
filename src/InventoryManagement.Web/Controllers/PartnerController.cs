@@ -41,7 +41,7 @@ namespace InventoryManagement.Web.Controllers
 
             if (!result.Sucess)
             {
-                ViewData["Erro"] = result.ErroMenssage;
+                ViewData["Erro"] = result.ErrorMessage;
                 LoadSelects();
                 return View(model);
             }
@@ -82,7 +82,7 @@ namespace InventoryManagement.Web.Controllers
 
             if (!result.Sucess)
             {
-                ViewData["Erro"] = result.ErroMenssage;
+                ViewData["Erro"] = result.ErrorMessage;
                 LoadSelects(model.TypePerson, model.Active);
                 return View(model);
             }
@@ -98,7 +98,7 @@ namespace InventoryManagement.Web.Controllers
 
             if (!result.Sucess)
             {
-                TempData["Erro"] = result.ErroMenssage;
+                TempData["Erro"] = result.ErrorMessage;
                 return RedirectToAction("Edit", "Partner", new { codParc });
             }
 

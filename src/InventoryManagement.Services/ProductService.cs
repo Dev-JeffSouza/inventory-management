@@ -14,7 +14,7 @@ namespace InventoryManagement.Services
 
         EditProductResult Edit(EditProductRequest request);
 
-        DeleteProductResult Delete(int codProd, int codLocal, int codSupplier);
+        DeleteProductResult Delete(int id, int codLocal, int codParc);
 
         ProductResult? GetById(int codProd, int idLoc, int idForn);
 
@@ -49,15 +49,24 @@ namespace InventoryManagement.Services
 
             if (!isActive)
             {
-                result.ErroMenssage = "Não foi possível salvar o produto no local de estoque indicado, pois ele está inativo. Reative o local na aba *Locais*.";
+                result.ErrorMessage = "Não foi possível salvar o produto no local de estoque indicado, pois ele está inativo. Reative o local na aba *Locais*.";
                 return result;
             }
-           
+
+            var parActive = _productRepository.GetPartner(request.CodParc);
+            isActive = parActive.Any(p => p.Active == "S");
+
+            if (!isActive)
+            {
+                result.ErrorMessage = "Não foi possível salvar o produto com o Fornecedor indicado, pois ele está inativo. Reative o Fornecedor na aba *Parceiros*.";
+                return result;
+            }
+
             var affectedRows = _productRepository.Insert(request.MapToProduct());
 
             if (affectedRows == 0)
             {
-                result.ErroMenssage = "Erro ao criar o produto.";
+                result.ErrorMessage = "Erro ao criar o produto.";
                 return result;
             }
 
@@ -73,38 +82,47 @@ namespace InventoryManagement.Services
 
             if (existingProduct == null)
             {
-                result.ErroMenssage = "Produto não encontrado na base de dados.";
+                result.ErrorMessage = "Produto não encontrado na base de dados.";
+                return result;
+            }
+
+            var parActive = _productRepository.GetPartner(request.CodParc);
+            bool isActive = parActive.Any(p => p.Active == "S");
+
+            if (!isActive)
+            {
+                result.ErrorMessage = "Não foi possível atualizar o produto com o Fornecedor indicado, pois ele está inativo. Reative o Fornecedor na aba *Parceiros*.";
                 return result;
             }
 
             var affectedRows = _productRepository.Update(request.MapToProduct());
             if (affectedRows == 0)
             {
-                result.ErroMenssage = "Erro ao editar o produto.";
+                result.ErrorMessage = "Erro ao editar o produto.";
                 return result;
             }
 
             result.Sucess = true;
             return result;
         }
-        //Refatorar depois
-        public DeleteProductResult Delete(int codProd, int codLocal, int codSupplier)
+
+        public DeleteProductResult Delete(int id, int codLocal, int codParc)
         {
             var result = new DeleteProductResult();
             
-            var exists = _productRepository.GetById(codProd: codProd, codLocal: codLocal, codSupplier: codSupplier);
+            var exists = _productRepository.GetById(id);
 
             if(exists == null)
             {
-                result.ErroMenssage = "Produto não encontrado.";
+                result.ErrorMessage = "Produto não encontrado.";
                 return result;
             }
 
-            var affectedRows = _productRepository.Delete(codProd: codProd, codLocal: codLocal, codSupplier: codSupplier);
+            var affectedRows = _productRepository.Delete(id, codLocal, codParc);
 
             if (affectedRows == 0)
             {
-                result.ErroMenssage = "Erro ao excluir do produto.";
+                result.ErrorMessage = "Não foi possível excluir o produto. Verifique se ele não está vinculado a movimentações de estoque.";
                 return result;
             }
 
@@ -155,7 +173,6 @@ namespace InventoryManagement.Services
             return result;
         }
 
-      
     };
 
 }

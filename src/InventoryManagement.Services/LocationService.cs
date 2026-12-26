@@ -37,7 +37,7 @@ namespace InventoryManagement.Services
 
             if (affectedRows == 0)
             {
-                result.ErroMenssage = "Erro: Não foi possível cadastrar o local de estoque.";
+                result.ErrorMessage = "Erro: Não foi possível cadastrar o local de estoque.";
                 return result;
             }
 
@@ -53,7 +53,7 @@ namespace InventoryManagement.Services
 
             if (exists == null)
             {
-                result.ErroMenssage = "Produto não econtrado na base de dados.";
+                result.ErrorMessage = "Produto não econtrado na base de dados.";
                 return result;
             }
             ;
@@ -62,7 +62,7 @@ namespace InventoryManagement.Services
 
             if (affectedRows == 0 || affectedRows == null)
             {
-                result.ErroMenssage = "Não foi possível atualizar o produto. Tente novamente mais tarde.";
+                result.ErrorMessage = "Não foi possível atualizar o produto. Tente novamente mais tarde.";
             }
             ;
 
@@ -78,7 +78,7 @@ namespace InventoryManagement.Services
 
             if (exists == null)
             {
-                result.ErroMenssage = "Produto não encontrado na base de dados.";
+                result.ErrorMessage = "Produto não encontrado na base de dados.";
                 return result;
             }
 
@@ -86,7 +86,7 @@ namespace InventoryManagement.Services
 
             if (constr > 0)
             {
-                result.ErroMenssage = "Não é possível excluir este local porque ele possui vínculos de estoque com produtos.";
+                result.ErrorMessage = "Não é possível excluir este local porque ele possui vínculos de estoque com produtos.";
                 return result;
             }
 
@@ -94,7 +94,7 @@ namespace InventoryManagement.Services
 
             if (affectedRows == 0)
             {
-                result.ErroMenssage = "Não foi possível excluir o local de estoque. Tente novamente mais tarde.";
+                result.ErrorMessage = "Não foi possível excluir o local de estoque. Tente novamente mais tarde.";
                 return result;
             }
 

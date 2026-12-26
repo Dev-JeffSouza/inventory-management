@@ -32,3 +32,17 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+document.addEventListener("input", (e) => {
+
+    const element = e.target;
+    //O operador `instanceof` retorna verdadeiro se um objeto for uma instância de um objeto especificado(input)
+    if (!(element instanceof HTMLInputElement) || !element.dataset.mask) return;
+
+    const digits = element.value.replace(/\D/g, "");
+
+    if (element.dataset.mask === "int") element.value = digits;
+    if (element.dataset.mask === "decimal") {
+        element.value = digits ? (Number(digits) / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "";
+    }
+});

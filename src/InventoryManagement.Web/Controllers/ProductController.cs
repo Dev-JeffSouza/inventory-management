@@ -41,7 +41,7 @@ namespace InventoryManagement.Web.Controllers
 
             if (!result.Sucess)
             {
-                ViewData["Erro"] = result.ErroMenssage;
+                ViewData["Erro"] = result.ErrorMessage;
                 LoadSelects();
                 return View(model);
             }
@@ -57,10 +57,10 @@ namespace InventoryManagement.Web.Controllers
             return View(result);
         }
 
-        [Route("edit/{id}/{idloc}/{idsup}")]
-        public IActionResult Edit(int id, int idloc, int idsup)
+        [Route("edit/{id}/{codLocal}/{codParc}")]
+        public IActionResult Edit(int id, int codLocal, int codParc)
         {
-            var product = _productService.GetById(id, idloc, idsup);
+            var product = _productService.GetById(id, codLocal, codParc);
 
             if (product == null)
             {
@@ -74,13 +74,13 @@ namespace InventoryManagement.Web.Controllers
             return View(model);
         }
 
-        [Route("edit/{id}/{idloc}/{idsup}")]
+        [Route("edit/{id}/{codLocal}/{codParc}")]
         [HttpPost]
         public IActionResult Edit(EditViewModel model)
         {
             if (!ModelState.IsValid)
             {
-                LoadSelects();
+                LoadSelects(model.MapToLoad());
                 return View(model);
             }
 
@@ -89,26 +89,25 @@ namespace InventoryManagement.Web.Controllers
 
             if (!result.Sucess)
             {
-                ViewData["Erro"] = result.ErroMenssage;
-                LoadSelects();
+                ViewData["Erro"] = result.ErrorMessage;
+                LoadSelects(model.MapToLoad());
                 return View(model);
             }
 
             return RedirectToAction("List", "Product");
         }
 
-        [Route("delete/{codProd}")]
+        [Route("delete/{id}/{codLocal}/{codParc}")]
         [HttpPost]
-        public IActionResult Delete(EditViewModel model)
-        {   
-            var result = _productService.Delete(codProd: model.CodProd, codLocal: model.CodLocal, codSupplier: model.CodSupplier);
+        public IActionResult Delete(int id, int codLocal, int codParc)
+        {
+            var result = _productService.Delete(id, codLocal, codParc);
 
             if (!result.Sucess)
             {
-                TempData["Erro"] = result.ErroMenssage;
-                return RedirectToAction("Edit", "Product", new { id = model.CodProd, idloc = model.CodLocal, idsup = model.CodSupplier });
+                TempData["Erro"] = result.ErrorMessage;
+                return RedirectToAction("Edit", "Product", new { id, codLocal, codParc });
             }
-
             return RedirectToAction("List", "Product");
         }
 

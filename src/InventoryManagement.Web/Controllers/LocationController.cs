@@ -41,7 +41,7 @@ namespace InventoryManagement.Web.Controllers
 
             if (!result.Sucess)
             {
-                ViewData["Erro"] = result.ErroMenssage;
+                ViewData["Erro"] = result.ErrorMessage;
                 return View(model);
             }
             return RedirectToAction("List", "Location");
@@ -79,7 +79,7 @@ namespace InventoryManagement.Web.Controllers
 
             if (!result.Sucess)
             {
-                ViewData["Erro"] = result.ErroMenssage;
+                ViewData["Erro"] = result.ErrorMessage;
                 LoadSelect(model?.Active);
                 return View(model);
             }
@@ -94,7 +94,7 @@ namespace InventoryManagement.Web.Controllers
 
             if (!result.Sucess)
             {
-                TempData["Erro"] = result.ErroMenssage;
+                TempData["Erro"] = result.ErrorMessage;
                 return RedirectToAction("Edit", "Location", new {id});
             }
 
